@@ -414,6 +414,10 @@
   }
 
   &.tm-w-xs {
+    .rs-zooms-bar {
+      display: none;
+    }
+
     .wkp-header {
       .wkp-header-right {
         left: calc(100% - 200px);
@@ -436,12 +440,6 @@
   /* Topic spezifische css */
   &.ch-sbb-geltungsbereiche-iframe {
     &.tm-w-xs .wkp-map-controls {
-      display: none;
-    }
-  }
-
-  &.ch-sbb-direktverbindungen-iframe {
-    &.tm-w-xs .rs-zooms-bar {
       display: none;
     }
   }
