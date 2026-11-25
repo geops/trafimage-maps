@@ -2,11 +2,23 @@ describe("MapControls", () => {
   beforeEach(() => {
     cy.consent();
     cy.visit("");
-    cy.get(".wkp-menu-header ").click();
-    cy.wait(1000);
+  });
+
+  it("should hide the zoom buttons only at extra-small map widths", () => {
+    cy.viewport(576, 800);
+    cy.get(".rs-zooms-bar").should("not.be.visible");
+
+    cy.viewport(577, 800);
+    cy.get(".rs-zooms-bar").should("be.visible");
+
+    cy.viewport("ipad-2");
+    cy.get(".rs-zooms-bar").should("be.visible");
   });
 
   it("should move to the left corresponding to the overlay width.", () => {
+    cy.get(".wkp-menu-header ").click();
+    cy.wait(1000);
+
     cy.intercept(
       {
         method: "GET",
