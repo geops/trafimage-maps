@@ -41,7 +41,7 @@ describe("Share", () => {
     document.body.removeChild(mapElement);
   });
 
-  test("should match snapshot.", () => {
+  test("should show only the permalink, PNG export and mail in that order", () => {
     const { container } = render(
       <MatomoProvider value={{}}>
         <ThemeProvider theme={theme}>
@@ -51,8 +51,13 @@ describe("Share", () => {
         </ThemeProvider>
       </MatomoProvider>,
     );
-    expect(container.querySelectorAll("button").length).toBe(2);
-    expect(container.querySelectorAll("a").length).toBe(3);
+    expect(
+      Array.from(container.querySelectorAll("button, a"), (item) => item.title),
+    ).toEqual([
+      global.i18n.t("Permalink generieren"),
+      global.i18n.t("Karte als Bild speichern"),
+      global.i18n.t("Per Email versenden"),
+    ]);
   });
 
   describe("should send track event on click", () => {
@@ -108,28 +113,6 @@ describe("Share", () => {
       });
       expect(window.digitalDataLayer[0].event.eventInfo.variant).toMatch(
         /PNG export/i,
-      );
-    });
-
-    test("on facebook button", () => {
-      fireEvent.click(container.querySelector(".ta-facebook-icon"));
-      expect(matomo.trackEvent).toBeCalledWith({
-        action: "clickShareFacebook",
-        category: "test",
-      });
-      expect(window.digitalDataLayer[0].event.eventInfo.variant).toMatch(
-        /Auf Facebook teilen/i,
-      );
-    });
-
-    test("on twitter button", () => {
-      fireEvent.click(container.querySelector(".ta-x-icon"));
-      expect(matomo.trackEvent).toBeCalledWith({
-        action: "clickShareTwitter",
-        category: "test",
-      });
-      expect(window.digitalDataLayer[0].event.eventInfo.variant).toMatch(
-        /Auf X teilen/i,
       );
     });
   });

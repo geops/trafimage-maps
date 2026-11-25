@@ -1,10 +1,7 @@
-/* eslint-disable react/jsx-props-no-spreading */
 import React from "react";
-import PropTypes from "prop-types";
 import { useMatomo } from "@jonkoops/matomo-tracker-react";
 import { useSelector } from "react-redux";
-import { TiImage, TiSocialFacebook } from "react-icons/ti";
-import { RiTwitterXLine } from "react-icons/ri";
+import { TiImage } from "react-icons/ti";
 import { FaEnvelope } from "react-icons/fa";
 import CanvasSaveButton from "react-spatial/components/CanvasSaveButton";
 import { IconButton } from "@mui/material";
@@ -12,44 +9,11 @@ import useTranslation from "../../utils/useTranslation";
 import SharePermalinkButton from "../SharePermalinkButton";
 import {
   TRACK_SHARE_DL_ACTION,
-  TRACK_SHARE_FB_ACTION,
   TRACK_SHARE_MAIL_ACTION,
   TRACK_SHARE_PERMALINK_ACTION,
-  TRACK_SHARE_TW_ACTION,
 } from "../../utils/constants";
 import { generateExtraData } from "../../utils/exportUtils";
 import { trackEvent } from "../../utils/trackingUtils";
-
-const socialShareConfig = [
-  {
-    url: "mailto:?body={url}",
-    title: "Per Email versenden",
-    children: <FaEnvelope focusable={false} style={{ fontSize: 23 }} />,
-    className: "ta-mail-icon",
-    trackMatomoEventAction: TRACK_SHARE_MAIL_ACTION,
-  },
-  {
-    url: "//www.facebook.com/sharer.php?u={url}",
-    title: "Auf Facebook teilen",
-    children: <TiSocialFacebook focusable={false} style={{ fontSize: 28 }} />,
-    className: "ta-facebook-icon",
-    trackMatomoEventAction: TRACK_SHARE_FB_ACTION,
-  },
-  {
-    url: "//twitter.com/intent/tweet?url={url}",
-    title: "Auf X teilen",
-    children: <RiTwitterXLine focusable={false} style={{ fontSize: 22 }} />,
-    className: "ta-x-icon",
-    trackMatomoEventAction: TRACK_SHARE_TW_ACTION,
-  },
-];
-
-const replaceParams = (url, language, appBaseUrl) => {
-  return url
-    .replace("{url}", encodeURIComponent(window.location.href))
-    .replace("{language}", language)
-    .replace("{appBaseUrl}", appBaseUrl);
-};
 
 function handleTracking(
   topic,
@@ -78,52 +42,6 @@ function handleTracking(
   );
 }
 
-function ShareLink({
-  url,
-  title,
-  children,
-  className,
-  trackMatomoEventAction,
-  ...props
-}) {
-  const appBaseUrl = useSelector((state) => state.app.appBaseUrl);
-  const activeTopic = useSelector((state) => state.app.activeTopic);
-  const language = useSelector((state) => state.app.language);
-  const { t } = useTranslation();
-  const { trackEvent: trackMatomoEvent } = useMatomo();
-
-  return (
-    <IconButton
-      className={className}
-      href={replaceParams(url, language, appBaseUrl)}
-      title={t(title)}
-      target="_blank"
-      tabIndex={0}
-      onClick={() => {
-        handleTracking(
-          activeTopic,
-          trackMatomoEventAction,
-          trackMatomoEvent,
-          title,
-          t,
-        );
-      }}
-      data-testid={`wkp-share-${title.replace(/\s+/g, "-").toLowerCase()}`}
-      {...props}
-    >
-      {children}
-    </IconButton>
-  );
-}
-
-ShareLink.propTypes = {
-  className: PropTypes.string,
-  url: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
-  children: PropTypes.node.isRequired,
-  trackMatomoEventAction: PropTypes.string,
-};
-
 function Share() {
   const map = useSelector((state) => state.app.map);
   const layers = useSelector((state) => state.map.layers);
@@ -146,7 +64,6 @@ function Share() {
           },
         }}
       />
-      <ShareLink {...socialShareConfig[0]} />
       <CanvasSaveButton
         map={map}
         extraData={generateExtraData(layers)}
@@ -172,8 +89,25 @@ function Share() {
           <TiImage focusable={false} />
         </IconButton>
       </CanvasSaveButton>
-      <ShareLink {...socialShareConfig[1]} />
-      <ShareLink {...socialShareConfig[2]} />
+      <IconButton
+        className="ta-mail-icon"
+        href={`mailto:?body=${encodeURIComponent(window.location.href)}`}
+        title={t("Per Email versenden")}
+        target="_blank"
+        tabIndex={0}
+        onClick={() => {
+          handleTracking(
+            activeTopic,
+            TRACK_SHARE_MAIL_ACTION,
+            trackMatomoEvent,
+            "Per Email versenden",
+            t,
+          );
+        }}
+        data-testid="wkp-share-per-email-versenden"
+      >
+        <FaEnvelope focusable={false} style={{ fontSize: 23 }} />
+      </IconButton>
     </div>
   );
 }
