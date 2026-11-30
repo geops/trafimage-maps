@@ -8,7 +8,6 @@ import useTranslation from "../../utils/useTranslation";
 import { setDialogVisible } from "../../model/app/actions";
 import DrawButton from "../DrawButton";
 import { NAME } from "../DrawRemoveDialog";
-import DrawPermalinkButton from "../DrawPermalinkButton";
 import { ReactComponent as PencilAdd } from "../../img/pencil_add.svg";
 import { TRACK_NEW_DRAW_ACTION } from "../../utils/constants";
 import { trackEvent } from "../../utils/trackingUtils";
@@ -95,12 +94,6 @@ function Draw() {
           >
             <FaTrash />
           </IconButton>
-          <DrawPermalinkButton
-            buttonProps={{
-              title: t("Zeichnung teilen"),
-              disabled: !drawIds,
-            }}
-          />
         </Grid>
         <Grid item xs={12}>
           <Typography variant="subtitle1" className={classes.caption}>

@@ -60,6 +60,40 @@ describe("Share", () => {
     ]);
   });
 
+  test("shares the current drawing by email without its edit ID", () => {
+    const state = store.getState();
+    const drawStore = global.mockStore({
+      ...state,
+      app: {
+        ...state.app,
+        drawIds: { admin_id: "edit", file_id: "view" },
+      },
+    });
+    const mailBody = (link) => new URL(link.href).searchParams.get("body");
+
+    window.location.href = "https://wkp-dev.foo/?draw.id=edit&z=8";
+    try {
+      const { getByTestId } = render(
+        <MatomoProvider value={{ trackEvent: jest.fn() }}>
+          <ThemeProvider theme={theme}>
+            <Provider store={drawStore}>
+              <Share />
+            </Provider>
+          </ThemeProvider>
+        </MatomoProvider>,
+      );
+      const link = getByTestId("wkp-share-per-email-versenden");
+      expect(mailBody(link)).toBe("https://wkp-dev.foo/?draw.id=view&z=8");
+
+      window.location.href = "https://wkp-dev.foo/?draw.id=edit&z=9";
+      link.addEventListener("click", (event) => event.preventDefault());
+      fireEvent.click(link);
+      expect(mailBody(link)).toBe("https://wkp-dev.foo/?draw.id=view&z=9");
+    } finally {
+      delete window.location.href;
+    }
+  });
+
   describe("should send track event on click", () => {
     let matomo;
     let container;

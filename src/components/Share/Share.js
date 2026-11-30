@@ -14,6 +14,12 @@ import {
 } from "../../utils/constants";
 import { generateExtraData } from "../../utils/exportUtils";
 import { trackEvent } from "../../utils/trackingUtils";
+import getSharePermalink from "../../utils/getSharePermalink";
+
+const getMailHref = (drawIds) =>
+  `mailto:?body=${encodeURIComponent(
+    getSharePermalink(window.location.href, drawIds),
+  )}`;
 
 function handleTracking(
   topic,
@@ -46,6 +52,7 @@ function Share() {
   const map = useSelector((state) => state.app.map);
   const layers = useSelector((state) => state.map.layers);
   const activeTopic = useSelector((state) => state.app.activeTopic);
+  const drawIds = useSelector((state) => state.app.drawIds);
   const { t } = useTranslation();
   const { trackEvent: trackMatomoEvent } = useMatomo();
 
@@ -91,11 +98,12 @@ function Share() {
       </CanvasSaveButton>
       <IconButton
         className="ta-mail-icon"
-        href={`mailto:?body=${encodeURIComponent(window.location.href)}`}
+        href={getMailHref(drawIds)}
         title={t("Per Email versenden")}
         target="_blank"
         tabIndex={0}
-        onClick={() => {
+        onClick={({ currentTarget }) => {
+          currentTarget.setAttribute("href", getMailHref(drawIds));
           handleTracking(
             activeTopic,
             TRACK_SHARE_MAIL_ACTION,
