@@ -2,7 +2,7 @@ import React, { useMemo, useCallback } from "react";
 import PropTypes from "prop-types";
 import { useSelector } from "react-redux";
 import useTranslation from "../../utils/useTranslation";
-import { ReactComponent as SBBUser } from "../../img/sbb/user_92_large.svg";
+import { UserIcon } from "../../img/sbbIcons";
 
 import "./Login.scss";
 
@@ -35,7 +35,7 @@ function Login({ loginUrl }) {
       tabIndex={0}
       title={permissionInfos && permissionInfos.user}
     >
-      <SBBUser focusable={false} className="wkp-login-icon" />
+      <UserIcon focusable={false} className="wkp-login-icon" />
       <span className="wkp-login-text">{login}</span>
     </div>
   );

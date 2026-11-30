@@ -1,10 +1,9 @@
 import React from "react";
 import { useMatomo } from "@jonkoops/matomo-tracker-react";
 import { useSelector } from "react-redux";
-import { TiImage } from "react-icons/ti";
-import { FaEnvelope } from "react-icons/fa";
 import CanvasSaveButton from "react-spatial/components/CanvasSaveButton";
 import { IconButton } from "@mui/material";
+import { MailIcon, PictureIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import SharePermalinkButton from "../SharePermalinkButton";
 import {
@@ -93,7 +92,7 @@ function Share() {
           title={t("Karte als Bild speichern")}
           size="large"
         >
-          <TiImage focusable={false} />
+          <PictureIcon focusable={false} />
         </IconButton>
       </CanvasSaveButton>
       <IconButton
@@ -114,7 +113,7 @@ function Share() {
         }}
         data-testid="wkp-share-per-email-versenden"
       >
-        <FaEnvelope focusable={false} style={{ fontSize: 23 }} />
+        <MailIcon focusable={false} />
       </IconButton>
     </div>
   );

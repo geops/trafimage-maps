@@ -5,10 +5,11 @@ exports[`Login matches snapshot displaying default text 1`] = `
      role="button"
      tabindex="0"
 >
-  <svg focusable="false"
-       class="wkp-login-icon"
+  <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeInherit wkp-login-icon css-1jkovcb-MuiSvgIcon-root"
+       focusable="false"
+       aria-hidden="true"
   >
-    user_92_large.svg
+    user-small.svg
   </svg>
   <span class="wkp-login-text">
     Anmelden
@@ -22,10 +23,11 @@ exports[`Login matches snapshot displaying user name 1`] = `
      tabindex="0"
      title="bar"
 >
-  <svg focusable="false"
-       class="wkp-login-icon"
+  <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeInherit wkp-login-icon css-1jkovcb-MuiSvgIcon-root"
+       focusable="false"
+       aria-hidden="true"
   >
-    user_92_large.svg
+    user-small.svg
   </svg>
   <span class="wkp-login-text">
     bar

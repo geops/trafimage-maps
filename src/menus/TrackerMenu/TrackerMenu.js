@@ -1,5 +1,5 @@
 import React from "react";
-import { TiVideo } from "react-icons/ti";
+import { PunctualityIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import FeatureMenu from "../../components/FeatureMenu";
 
@@ -16,7 +16,7 @@ function TrackerMenu(props) {
       menuItemProps={{
         className: "wkp-tracker-menu",
         title: t("ch.sbb.puenktlichkeit"),
-        icon: <TiVideo />,
+        icon: <PunctualityIcon />,
       }}
     />
   );

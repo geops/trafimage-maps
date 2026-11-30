@@ -2627,6 +2627,11 @@
   resolved "https://registry.yarnpkg.com/@rushstack/eslint-patch/-/eslint-patch-1.10.4.tgz#427d5549943a9c6fce808e39ea64dbe60d4047f1"
   integrity sha512-WJgX9nzTqknM393q1QJDJmoW28kUfEnybeTfVNcNAPnIx210RXm2DiXiHzfNPJNIUUb1tJnz/l4QGtJ30PgWmA==
 
+"@sbb-esta/icons@1.8.1":
+  version "1.8.1"
+  resolved "https://registry.yarnpkg.com/@sbb-esta/icons/-/icons-1.8.1.tgz#2ac88ade4ecb264d995dcaf9144850b7b9cd9e2c"
+  integrity sha512-Kw498fAacI7OPvk0piHnedpiVQLGlFcnGF1yCfubSZ2uI5iDWd5Aog42+dnocmDQ+pQKBxYT3kuXWwo/As6hmg==
+
 "@sideway/address@^4.1.5":
   version "4.1.5"
   resolved "https://registry.yarnpkg.com/@sideway/address/-/address-4.1.5.tgz#4bc149a0076623ced99ca8208ba780d65a99b9d5"
@@ -13572,7 +13577,7 @@ react-helmet@^6.1.0:
     react-fast-compare "^3.1.1"
     react-side-effect "^2.1.0"
 
-react-icons@5.3.0, react-icons@^5.2.1:
+react-icons@5.3.0:
   version "5.3.0"
   resolved "https://registry.yarnpkg.com/react-icons/-/react-icons-5.3.0.tgz#ccad07a30aebd40a89f8cfa7d82e466019203f1c"
   integrity sha512-DnUk8aFbTyQPSkCfF8dbX6kQjXA9DktMeJqfjrg6cK9vwQVMxmcA3BfP4QoiztVmEHtwlTgLFsPuH2NskKT6eg==

@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { useSelector } from "react-redux";
-import { FaPencilAlt } from "react-icons/fa";
+import { PenIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import MenuItem from "../../components/Menu/MenuItem";
 import Draw from "../../components/Draw";
@@ -46,7 +46,7 @@ function DrawMenu() {
         open
         className="wkp-draw-menu"
         title={t("Zeichnen auf der Karte")}
-        icon={<FaPencilAlt focusable={false} />}
+        icon={<PenIcon focusable={false} />}
         collapsed={collapsed}
         onCollapseToggle={(c) => setCollapsed(c)}
         fixedHeight={130}

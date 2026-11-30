@@ -1,12 +1,11 @@
 import React, { Component } from "react";
 import PropTypes from "prop-types";
 import { connect } from "react-redux";
-import { MdLoop } from "react-icons/md";
 import qs from "query-string";
 
 import DestinationInput from "./DestinationInput";
 
-import { ReactComponent as SBBClock } from "../../img/clock_10_large.svg";
+import { ArrowsCircleIcon, ClockIcon } from "../../img/sbbIcons";
 import { setDeparturesFilter } from "../../model/app/actions";
 
 import "./DeparturePopupContent.scss";
@@ -267,7 +266,7 @@ class DeparturePopupContent extends Component {
 
     const loading = departuresLoading ? (
       <div className="tm-loader">
-        <MdLoop className="tm-load-spinner" focusable={false} />
+        <ArrowsCircleIcon className="tm-load-spinner" focusable={false} />
       </div>
     ) : null;
 
@@ -311,7 +310,7 @@ class DeparturePopupContent extends Component {
                 <th>{t("Ziel")}</th>
                 {/* eslint-disable-next-line jsx-a11y/control-has-associated-label */}
                 <th colSpan="2">
-                  <SBBClock focusable={false} height="23px" width="23px" />
+                  <ClockIcon sx={{ fontSize: 23 }} />
                 </th>
                 <th>
                   {t(platformName)[0].toUpperCase() +

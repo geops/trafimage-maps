@@ -1,5 +1,11 @@
 import React from "react";
-import { FaInfoCircle } from "react-icons/fa";
+import { styled } from "@mui/material/styles";
+import { InfoIcon } from "../../../img/sbbIcons";
+
+const ImprintInfoIcon = styled(InfoIcon)({
+  fontSize: 16,
+  verticalAlign: "middle",
+});
 
 const comps = {
   de: (
@@ -54,7 +60,7 @@ const comps = {
       <p>
         <b>Verantwortlich für die Inhalte der Webkarten:</b> Die Zuständigkeit
         und Kontaktangabe für die einzelnen Kartenthemen sind im Info-Pop-up{" "}
-        <FaInfoCircle /> in der entsprechenden Menüzeile aufgeführt.
+        <ImprintInfoIcon /> in der entsprechenden Menüzeile aufgeführt.
       </p>
     </div>
   ),
@@ -110,7 +116,7 @@ const comps = {
       <p>
         <b>Responsables des contenus des cartes Web:</b> La compétence et les
         coordonnées de contact pour chaque thème de la carte sont indiquées dans
-        le pop-up d&apos;information <FaInfoCircle /> dans la ligne de menu
+        le pop-up d&apos;information <ImprintInfoIcon /> dans la ligne de menu
         correspondante.
       </p>
     </div>
@@ -167,7 +173,7 @@ const comps = {
       <p>
         <b>Responsibility for the content of the web maps:</b> The
         responsibility and contact details for the individual map topics are
-        listed in the info pop-up <FaInfoCircle /> in the corresponding menu
+        listed in the info pop-up <ImprintInfoIcon /> in the corresponding menu
         bar.
       </p>
     </div>
@@ -224,7 +230,7 @@ const comps = {
       <p>
         <b>Responsabilità per i contenuti delle cartine:</b> La responsabilità e
         i dettagli di contatto per i singoli argomenti della mappa sono elencati
-        nel pop-up delle informazioni <FaInfoCircle /> nella barra dei menu
+        nel pop-up delle informazioni <ImprintInfoIcon /> nella barra dei menu
         corrispondente.
       </p>
     </div>

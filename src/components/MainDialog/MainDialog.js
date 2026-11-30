@@ -1,6 +1,6 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import { FaInfo } from "react-icons/fa";
+import { InfoIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import LayerInfosDialog, {
   NAME as LAYER_INFOS_DIALOG_NAME,
@@ -28,7 +28,8 @@ function MainDialog() {
         name="legallines"
         title={
           <span>
-            <FaInfo /> {t(dialogVisible)}
+            <InfoIcon sx={{ fontSize: 24, verticalAlign: "middle" }} />{" "}
+            {t(dialogVisible)}
           </span>
         }
         body={

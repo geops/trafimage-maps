@@ -16,6 +16,11 @@ This repo contains the web component used by the Trafimage Map Portal by Swiss F
 
 See [demo](https://apidoc.trafimage.ch/).
 
+Use the shared [SBB UI icons](./src/img/sbbIcons.js) for standard interface
+actions. The SVGs come from `@sbb-esta/icons` and are bundled locally. Icons
+are decorative and non-focusable by default; use `alt` for meaningful
+standalone icons and label icon-only buttons on the button itself.
+
 ## Technologies
 
 - web-component

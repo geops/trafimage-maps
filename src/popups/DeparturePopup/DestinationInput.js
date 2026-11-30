@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import { connect } from "react-redux";
 import Autocomplete from "../../components/Autocomplete";
 
-import { ReactComponent as SearchIcon } from "../../img/search.svg";
+import { SearchIcon } from "../../img/sbbIcons";
 
 import "./DestinationInput.scss";
 

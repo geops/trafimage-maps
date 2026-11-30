@@ -98,14 +98,14 @@ describe("NetzkartePopup", () => {
       ]),
     );
     feature.set("url_bep", "url_bep");
-    const { container } = render(
+    render(
       <Provider store={store}>
         <NetzkartePopup feature={feature} coordinate={[2.5, 2.5]} />
       </Provider>,
     );
-    expect(
-      container.querySelector('a[href="url_bep"][target="_blank"]').textContent,
-    ).toBe(" url_bepLink.svg");
+    const link = screen.getByRole("link", { name: "url_bep" });
+    expect(link).toHaveAttribute("href", "url_bep");
+    expect(link).toHaveAttribute("target", "_blank");
   });
 
   test("displays the sbb timetable link if name is available.", () => {
@@ -119,16 +119,14 @@ describe("NetzkartePopup", () => {
       ]),
     );
     feature.set("name", "foo");
-    const { container } = render(
+    render(
       <Provider store={store}>
         <NetzkartePopup feature={feature} coordinate={[2.5, 2.5]} />
       </Provider>,
     );
-    expect(
-      container.querySelector(
-        'a[href="station_timetable_url"][target="_blank"]',
-      ).textContent,
-    ).toBe(" FahrplanLink.svg");
+    const link = screen.getByRole("link", { name: "Fahrplan" });
+    expect(link).toHaveAttribute("href", "station_timetable_url");
+    expect(link).toHaveAttribute("target", "_blank");
   });
 
   test("displays the departures link if station is in switzerland.", () => {
@@ -181,15 +179,14 @@ describe("NetzkartePopup", () => {
     );
     feature.set("sbb_id", "8500000");
     feature.set("rail", 1);
-    const { container } = render(
+    render(
       <Provider store={store}>
         <NetzkartePopup feature={feature} coordinate={[2.5, 2.5]} />
       </Provider>,
     );
-    expect(
-      container.querySelector('a[href="station_service_url"][target="_blank"]')
-        .textContent,
-    ).toBe(" Webseite BahnhofLink.svg");
+    const link = screen.getByRole("link", { name: "Webseite Bahnhof" });
+    expect(link).toHaveAttribute("href", "station_service_url");
+    expect(link).toHaveAttribute("target", "_blank");
   });
 
   test("doesn't display the station service link if station outside CH.", () => {
