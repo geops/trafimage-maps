@@ -5,7 +5,7 @@ import RsGeolocation from "react-spatial/components/Geolocation";
 import { useSelector, useDispatch } from "react-redux";
 import useTranslation from "../../../utils/useTranslation";
 import MapButton from "../../MapButton";
-import Geolocate from "../../../img/Geolocate";
+import { GpsIcon } from "../../../img/sbbIcons";
 import geolocateMarkerWithDirection from "../../../img/geolocate_marker_direction.svg";
 import geolocateMarker from "../../../img/geolocate_marker.svg";
 import { setGeolocating } from "../../../model/app/actions";
@@ -173,10 +173,7 @@ function Geolocation() {
         onError={() => dispatch(setGeolocating(false))}
         colorOrStyleFunc={styleFunction}
       >
-        <Geolocate
-          className={isGeolocating ? "pulse" : null}
-          focusable={false}
-        />
+        <GpsIcon className={isGeolocating ? "pulse" : null} focusable={false} />
       </RsGeolocation>
     </MapButton>
   );

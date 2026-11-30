@@ -3,7 +3,7 @@ import React from "react";
 import { useSelector, useDispatch } from "react-redux";
 import useTranslation from "../../utils/useTranslation";
 import { setSearchOpen } from "../../model/app/actions";
-import { ReactComponent as SearchIcon } from "./Search.svg";
+import { SearchIcon } from "../../img/sbbIcons";
 import SearchInfo from "./SearchInfo";
 
 function SearchToggle({ children }) {

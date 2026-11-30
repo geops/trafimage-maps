@@ -23,7 +23,7 @@ import Search from "../Search";
 import TopicTelephoneInfos from "../TopicTelephoneInfos";
 import TopicsMenu from "../TopicsMenu";
 import Overlay from "../Overlay";
-import { ReactComponent as ChevronLeft } from "../../img/chevronLeft.svg";
+import { ChevronLeftIcon } from "../../img/sbbIcons";
 import { trackEvent } from "../../utils/trackingUtils";
 
 const defaultElements = {
@@ -215,7 +215,7 @@ function TopicElements({ history = null }) {
               closeSwitcher: t("Baselayer-Menu schliessen"),
             }}
             layerImages={baseLayerImages}
-            closeButtonImage={<ChevronLeft />}
+            closeButtonImage={<ChevronLeftIcon />}
             t={t}
             onLayerButtonClick={(e, layer) => {
               if (layer) {

@@ -4,8 +4,7 @@ import { Feature } from "ol";
 import { makeStyles } from "@mui/styles";
 import useTranslation from "../../utils/useTranslation";
 import Link from "../../components/Link";
-import phoneIcon from "../../img/popups/NetzentwicklungPopup/phone.svg";
-import mailIcon from "../../img/popups/NetzentwicklungPopup/mail.svg";
+import { MailIcon, PhoneIcon } from "../../img/sbbIcons";
 import SchmalspurLayer from "../../layers/SchmalspurLayer";
 
 const useStyles = makeStyles(() => {
@@ -15,9 +14,6 @@ const useStyles = makeStyles(() => {
       alignItems: "center",
       minHeight: 15,
       padding: "5px 0",
-      "& img": {
-        paddingRight: 5,
-      },
     },
   };
 });
@@ -52,13 +48,13 @@ function SchmalspurPopup({ feature, layer }) {
       )}
       {phone && (
         <div className={classes.row}>
-          <img src={phoneIcon} alt="Phone" />
+          <PhoneIcon alt="Phone" sx={{ marginRight: "5px" }} />
           <a href={`tel:${phone}`}>{phone}</a>
         </div>
       )}
       {mail && (
         <div className={classes.row}>
-          <img src={mailIcon} alt="Mail" />
+          <MailIcon alt="Mail" sx={{ marginRight: "5px" }} />
           <a href={`mailto:${mail}`} rel="noopener noreferrer" target="_blank">
             {mail}
           </a>

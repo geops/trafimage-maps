@@ -14,6 +14,7 @@
     "@mui/material": "5.16.6",
     "@mui/styles": "5.16.6",
     "@reduxjs/toolkit": "^2.2.7",
+    "@sbb-esta/icons": "1.8.1",
     "@turf/intersect": "7.1.0",
     "abortcontroller-polyfill": "1.7.5",
     "cancelable-promise": "4.3.1",
@@ -40,7 +41,6 @@
     "react-dom": "18.3.1",
     "react-draggable": "4.4.6",
     "react-helmet": "^6.1.0",
-    "react-icons": "^5.2.1",
     "react-redux": "^9.1.2",
     "react-select": "5.8.0",
     "react-spatial": "1.12.3",
@@ -150,7 +150,7 @@
     "start": "ESLINT_NO_DEV_ERRORS=true HTTPS=true react-app-rewired start",
     "start:doc": "ESLINT_NO_DEV_ERRORS=true  styleguidist server",
     "start:http": "ESLINT_NO_DEV_ERRORS=true react-app-rewired start",
-    "test": "react-app-rewired test --env=jsdom --transformIgnorePatterns \"/node_modules/(?!(color-.*|@geops/create-react-web-component|filter-obj|split-on-first|node-fetch|query-string|decode-uri-component|fetch-blob|@geops/react-ui|jsts|ol|react-spatial|mobility-toolbox-js|ol-mapbox-style|geotiff|quick-lru)/).*/\"",
+    "test": "react-app-rewired test --env=jsdom --transformIgnorePatterns \"/node_modules/(?!(color-.*|@geops/create-react-web-component|@sbb-esta/icons|filter-obj|split-on-first|node-fetch|query-string|decode-uri-component|fetch-blob|@geops/react-ui|jsts|ol|react-spatial|mobility-toolbox-js|ol-mapbox-style|geotiff|quick-lru)/).*/\"",
     "up": "yarn upgrade-interactive --latest"
   },
   "browserslist": [

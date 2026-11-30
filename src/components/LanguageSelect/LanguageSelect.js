@@ -5,7 +5,7 @@ import { makeStyles } from "@mui/styles";
 import useTranslation from "../../utils/useTranslation";
 import Select from "../Select";
 import { setLanguage } from "../../model/app/actions";
-import { ReactComponent as SBBGlobe } from "../../img/sbb/globe_210_large.svg";
+import { GlobeIcon } from "../../img/sbbIcons";
 import useHasScreenSize from "../../utils/useHasScreenSize";
 import { trackEvent, trackTopic } from "../../utils/trackingUtils";
 
@@ -106,7 +106,7 @@ function LanguageSelect() {
         value={inputValue.value}
         renderValue={(opt) => (
           <span className={classes.currentValue}>
-            <SBBGlobe
+            <GlobeIcon
               focusable={false}
               className={`${classes.icon} wkp-single-value-globe`}
             />

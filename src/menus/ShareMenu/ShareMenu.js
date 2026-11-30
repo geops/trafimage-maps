@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useSelector } from "react-redux";
-import { FaShareAlt } from "react-icons/fa";
+import { ShareIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import Share from "../../components/Share";
 import MenuItem from "../../components/Menu/MenuItem";
@@ -29,7 +29,7 @@ function ShareMenu() {
         fixedHeight={375}
         className="wkp-share-menu"
         title={t("Teilen")}
-        icon={<FaShareAlt focusable={false} />}
+        icon={<ShareIcon focusable={false} />}
         collapsed={collapsed}
         onCollapseToggle={(c) => setCollapsed(c)}
       >

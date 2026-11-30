@@ -2,11 +2,11 @@ import React, { PureComponent } from "react";
 import { connect } from "react-redux";
 import { compose } from "redux";
 import PropTypes from "prop-types";
-import { FaLock } from "react-icons/fa";
 import LayerTree from "react-spatial/components/LayerTree";
 import { withStyles } from "@mui/styles";
 import { MenuItem } from "@mui/material";
 import { Layer } from "mobility-toolbox-js/ol";
+import { LockIcon } from "../../img/sbbIcons";
 import LayerService from "../../utils/LayerService";
 import Collapsible from "../Collapsible";
 import InputIcon from "../InputIcon";
@@ -98,7 +98,7 @@ class TopicMenu extends PureComponent {
 
     return (
       <div className={className}>
-        <FaLock
+        <LockIcon
           focusable={false}
           title={t("Vertraulich/ Nur SBB-intern verfügbar")}
         />

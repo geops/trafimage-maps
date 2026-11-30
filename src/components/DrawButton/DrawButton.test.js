@@ -1,8 +1,8 @@
 import React from "react";
 import { Provider } from "react-redux";
 
-import { fireEvent, render } from "@testing-library/react";
-import { ReactComponent as PencilAdd } from "../../img/pencil_add.svg";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { PenAddIcon } from "../../img/sbbIcons";
 import DrawButton from ".";
 
 describe("DrawButton", () => {
@@ -21,14 +21,14 @@ describe("DrawButton", () => {
   });
 
   test("display children instead of default icon.", () => {
-    const { container } = render(
+    render(
       <Provider store={store}>
         <DrawButton>
-          <PencilAdd />
+          <PenAddIcon alt="Stift mit Plus" />
         </DrawButton>
       </Provider>,
     );
-    expect(container.querySelectorAll("svg").length).toBe(1);
+    expect(screen.getByRole("img", { name: "Stift mit Plus" })).toBeVisible();
   });
 
   test("open new window to mapset with an encoded string representing the current url.", () => {

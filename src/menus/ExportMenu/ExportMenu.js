@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useSelector } from "react-redux";
-import { FaDownload, FaInfoCircle } from "react-icons/fa";
 import { makeStyles } from "@mui/styles";
 import Typography from "@mui/material/Typography";
+import { DownloadIcon, InfoIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import MenuItem from "../../components/Menu/MenuItem";
 import ExportButton from "../../components/ExportButton";
@@ -69,7 +69,7 @@ function ExportMenu() {
       open
       className="wkp-export-menu"
       title={t("Grossformatiges PDF exportieren")}
-      icon={<FaDownload focusable={false} />}
+      icon={<DownloadIcon focusable={false} />}
       collapsed={collapsed}
       onCollapseToggle={(c) => setCollapsed(c)}
       fixedHeight={200}
@@ -87,7 +87,7 @@ function ExportMenu() {
           />
         </div>
         <div className={classes.infoWrapper}>
-          <FaInfoCircle
+          <InfoIcon
             focusable={false}
             fontSize="small"
             className={classes.infoIcon}

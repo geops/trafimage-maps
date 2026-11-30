@@ -15,7 +15,7 @@ import {
   Typography,
 } from "@mui/material";
 import useTranslation from "../../utils/useTranslation";
-import { ReactComponent as QuestionIcon } from "../../img/circleQuestionMark.svg";
+import { HelpIcon } from "../../img/sbbIcons";
 import { setSearchInfoOpen } from "../../model/app/actions";
 import CloseButton from "../CloseButton";
 import { trackEvent } from "../../utils/trackingUtils";
@@ -133,7 +133,7 @@ function SearchInfo() {
           title={t("Suche-Info")}
           ref={anchorEl}
         >
-          <QuestionIcon />
+          <HelpIcon />
         </IconButton>
         {anchorEl && (
           <Popper

@@ -2,7 +2,7 @@ import React from "react";
 import { makeStyles } from "@mui/styles";
 import { Select as MuiSelect } from "@mui/material";
 import propTypes from "prop-types";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { ChevronDownIcon } from "../../img/sbbIcons";
 
 const useStyles = makeStyles(() => {
   const paper = {
@@ -29,6 +29,10 @@ const useStyles = makeStyles(() => {
   };
 });
 
+function SelectChevron(props) {
+  return <ChevronDownIcon fontSize="medium" sx={{ fontSize: 28 }} {...props} />;
+}
+
 /**
  *  This component fits the official design of SBB,
  *  see https://angular.app.sbb.ch/angular/components/select/examples
@@ -53,7 +57,7 @@ function Select({ MenuProps, ...props }) {
   return (
     <MuiSelect
       variant="outlined"
-      IconComponent={ExpandMoreIcon}
+      IconComponent={SelectChevron}
       data-testid=" "
       {...props}
       // // The following props need to be set after {...newProps}, since they overwrite some of them

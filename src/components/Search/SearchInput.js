@@ -2,8 +2,8 @@
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import Autosuggest from "react-autosuggest";
-import { FaSearch, FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { IconButton, Typography } from "@mui/material";
+import { ChevronDownIcon, ChevronUpIcon, SearchIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import { setFeatureInfo, setSearchOpen } from "../../model/app/actions";
 import useHasScreenSize from "../../utils/useHasScreenSize";
@@ -109,9 +109,9 @@ function SearchInput() {
                 </Typography>
               </div>
               {searchService.sectionCollapsed(section) ? (
-                <FaAngleDown focusable={false} />
+                <ChevronDownIcon focusable={false} />
               ) : (
-                <FaAngleUp focusable={false} />
+                <ChevronUpIcon focusable={false} />
               )}
             </div>
           )
@@ -235,7 +235,7 @@ function SearchInput() {
                 }
               }}
             >
-              <FaSearch focusable={false} />
+              <SearchIcon focusable={false} />
             </IconButton>
           </div>
         );

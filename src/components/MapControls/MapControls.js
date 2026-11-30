@@ -9,8 +9,7 @@ import FitExtent from "./FitExtent";
 import Geolocation from "./Geolocation";
 import MenuToggler from "./MenuToggler";
 import useOverlayWidth from "../../utils/useOverlayWidth";
-import { ReactComponent as ZoomOut } from "../../img/minus.svg";
-import { ReactComponent as ZoomIn } from "../../img/plus.svg";
+import { MinusIcon, PlusIcon } from "../../img/sbbIcons";
 import useHasScreenSize from "../../utils/useHasScreenSize";
 import { setZoomType } from "../../model/map/actions";
 import FloorSwitcher from "../FloorSwitcher";
@@ -61,13 +60,7 @@ const useStyles = makeStyles((theme) => {
           alignItems: "center",
           border: "none",
           color: theme.colors.darkGray,
-          "& svg": {
-            "& path": {
-              transition: "stroke 0.5s ease",
-              fill: "currentColor",
-              stroke: "currentColor",
-            },
-          },
+          transition: "color 0.5s ease",
           "&:hover": {
             color: theme.palette.secondary.dark,
           },
@@ -114,8 +107,8 @@ function MapControls({
       {menuToggler && (activeTopic?.menuToggler ?? <MenuToggler />)}
       <Zoom
         map={map}
-        zoomInChildren={<ZoomIn />}
-        zoomOutChildren={<ZoomOut />}
+        zoomInChildren={<PlusIcon />}
+        zoomOutChildren={<MinusIcon />}
         zoomSlider={false}
         titles={{
           zoomIn: t("Hineinzoomen"),
