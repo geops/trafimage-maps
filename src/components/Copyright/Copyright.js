@@ -7,7 +7,7 @@ import useTranslation from "../../utils/useTranslation";
 const useStyles = makeStyles(() => ({
   wrapper: {
     position: "absolute",
-    right: 5,
+    right: 2,
     paddingLeft: 5,
     fontSize: 12,
     bottom: ({ footer }) => (footer ? 42 : 2),
