@@ -33,7 +33,7 @@ describe("A link to data", { browser: "!firefox" }, () => {
       .click();
     cy.url().should(
       "equal",
-      "https://data.sbb.ch/explore/dataset/direktverbindungen/information/",
+      "https://data.sbb.ch/explore/assets/direktverbindungen/",
     );
   });
 
@@ -53,7 +53,7 @@ describe("A link to data", { browser: "!firefox" }, () => {
       .click();
     cy.url().should(
       "equal",
-      "https://data.sbb.ch/explore/dataset/haltestelle-karte-trafimage/information/",
+      "https://data.sbb.ch/explore/assets/haltestelle-karte-trafimage/",
     );
   });
 
@@ -94,7 +94,7 @@ describe("A link to data", { browser: "!firefox" }, () => {
       .click();
     cy.url().should(
       "equal",
-      "https://data.sbb.ch/explore/dataset/infrastrukturbetreiberinnen/information/",
+      "https://data.sbb.ch/explore/assets/infrastrukturbetreiberinnen/",
     );
   });
 });
