@@ -25,6 +25,11 @@
     }
   }
 
+  .wkp-copyright {
+    background-color: rgb(255 255 255 / 80%);
+    padding: 1px 2px;
+  }
+
   /**
   * This bold font should be defined using mui tpography them but for old content (impressum, ...),
   * we force the <b> tag to use the good font.
