@@ -8,7 +8,6 @@ import {
   ListItemText,
   Typography,
 } from "@mui/material";
-import { FaCircle } from "react-icons/fa";
 import { useSelector } from "react-redux";
 import { LineString } from "ol/geom";
 import { containsExtent } from "ol/extent";
@@ -126,7 +125,9 @@ function RailplusPopup({ feature, layer }) {
                   data-testid={`railplus-cantons-listitem-${abr.toLowerCase()}`}
                 >
                   <ListItemIcon>
-                    <FaCircle size={7} />
+                    <svg width="7" height="7" aria-hidden="true">
+                      <circle cx="3.5" cy="3.5" r="3.5" fill="currentColor" />
+                    </svg>
                   </ListItemIcon>
                   <ListItemText sx={{ margin: 0 }}>{trans}</ListItemText>
                 </ListItem>

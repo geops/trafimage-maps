@@ -60,6 +60,7 @@ export const defaultElements = {
   popup: true,
   search: true,
   drawMenu: true,
+  shareMenu: true,
   overlay: true,
   geolocationButton: true,
 };
@@ -75,7 +76,6 @@ export const getTopics = () => {
     elements: {
       ...defaultElements,
       popup: true,
-      shareMenu: true,
       trackerMenu: true,
       floorSwitcher: true,
     },
@@ -90,7 +90,6 @@ export const getTopics = () => {
     key: "ch.sbb.handicap",
     elements: {
       ...defaultElements,
-      shareMenu: true,
       popup: true,
     },
     layers: getHandicapLayers(),
@@ -116,7 +115,6 @@ export const getTopics = () => {
     maxZoom: 14,
     elements: {
       ...defaultElements,
-      shareMenu: true,
       popup: true,
     },
     layers: getInfrastrukturLayers(),
@@ -153,6 +151,7 @@ export const getTopics = () => {
       header: false,
       search: false,
       drawMenu: false,
+      shareMenu: false,
       popup: true,
     },
     layers: [netzkarteEisenbahninfrastruktur, betriebsRegionenVisible],
@@ -206,7 +205,7 @@ export const getTopics = () => {
     name: "ch.sbb.zweitausbildung",
     key: "ch.sbb.zweitausbildung",
     maxZoom: 13,
-    elements: { ...defaultElements, shareMenu: true, popup: true },
+    elements: { ...defaultElements, popup: true },
     layers: getZweitausbildungLayers(),
     projection: "EPSG:3857",
     layerInfoComponent: "ZweitausbildungTopicInfo",
@@ -218,7 +217,7 @@ export const getTopics = () => {
     name: "ch.sbb.beleuchtungsstaerken",
     key: "ch.sbb.beleuchtungsstaerken",
     maxZoom: 14,
-    elements: { ...defaultElements, shareMenu: true, popup: true },
+    elements: { ...defaultElements, popup: true },
     layers: getBeleuchtungsLayers(),
     projection: "EPSG:3857",
     layerInfoComponent: "BeleuchtungTopicInfo",
@@ -232,7 +231,6 @@ export const getTopics = () => {
     maxZoom: 14,
     elements: {
       ...defaultElements,
-      shareMenu: true,
       popup: true,
       overlay: true,
       exportMenu: true,
@@ -261,7 +259,6 @@ export const getTopics = () => {
     maxZoom: 14,
     elements: {
       ...defaultElements,
-      shareMenu: true,
       popup: true,
     },
     layers: getIsbLayers(),
@@ -276,7 +273,7 @@ export const getTopics = () => {
     key: "ch.sbb.netzkarte.sandbox",
     layers: getSandboxLayers(),
     projection: "EPSG:3857",
-    elements: defaultElements,
+    elements: { ...defaultElements },
     layerInfoComponent: "SandboxTopicInfo",
     searches: defaultSearches,
   };
@@ -302,7 +299,6 @@ export const getTopics = () => {
     elements: {
       ...defaultElements,
       popup: true,
-      shareMenu: true,
     },
     maxZoom: 14,
     minZoom: 7,
@@ -398,7 +394,6 @@ export const getTopics = () => {
     elements: {
       ...defaultElements,
       popup: true,
-      shareMenu: true,
       fitExtent: false,
     },
     maxZoom: 13,
@@ -519,6 +514,7 @@ export const getTopics = () => {
     elements: {
       ...defaultElements,
       drawMenu: false,
+      shareMenu: false,
     },
     hideInLayerTree: ONLY_WHEN_NOT_LOGGED_IN,
     mapControls: <MesswagenFollowButton />,

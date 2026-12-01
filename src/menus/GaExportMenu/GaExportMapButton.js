@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useSelector } from "react-redux";
-import { BsDownload } from "react-icons/bs";
 import { unByKey } from "ol/Observable";
+import { DownloadIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import MapButton from "../../components/MapButton";
 import GaExportMenu from "./GaExportMenu";
@@ -39,7 +39,7 @@ function GaExportMapButton() {
         style={{ padding: 10, color: "#444" }}
         title={t("Karte als PDF exportieren")}
       >
-        <BsDownload />
+        <DownloadIcon />
       </MapButton>
       {showMenu && <GaExportMenu onClose={() => setShowMenu(false)} />}
     </>

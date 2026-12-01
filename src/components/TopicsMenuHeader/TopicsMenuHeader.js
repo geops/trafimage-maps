@@ -1,13 +1,16 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import PropTypes from "prop-types";
-import { FaAngleDown, FaAngleUp } from "react-icons/fa";
 import { unByKey } from "ol/Observable";
+import {
+  ChevronDownIcon,
+  ChevronUpIcon,
+  CloseIcon,
+  MenuIcon,
+} from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import getLayersAsFlatArray from "../../utils/getLayersAsFlatArray";
 import Button from "../Button";
-import { ReactComponent as MenuOpenImg } from "../../img/sbb/040_hamburgermenu_102_36.svg";
-import { ReactComponent as MenuClosedImg } from "../../img/sbb/040_schliessen_104_36.svg";
 
 function TopicsMenuHeader({ isOpen = false, onToggle }) {
   const activeTopic = useSelector((state) => state.app.activeTopic);
@@ -53,7 +56,7 @@ function TopicsMenuHeader({ isOpen = false, onToggle }) {
     >
       <div className="wkp-menu-header-mobile">
         <div className="wkp-menu-header-toggler">
-          {isOpen ? <MenuClosedImg /> : <MenuOpenImg />}
+          {isOpen ? <CloseIcon fontSize="medium" /> : <MenuIcon />}
           <span className="wkp-menu-header-menu-title">{t("Menü")}</span>
         </div>
       </div>
@@ -64,9 +67,9 @@ function TopicsMenuHeader({ isOpen = false, onToggle }) {
         </div>
         <div className="wkp-menu-toggler">
           {isOpen ? (
-            <FaAngleUp focusable={false} />
+            <ChevronUpIcon focusable={false} />
           ) : (
-            <FaAngleDown focusable={false} />
+            <ChevronDownIcon focusable={false} />
           )}
         </div>
         <div className={`wkp-menu-layers ${layerNames.length ? "" : "hidden"}`}>

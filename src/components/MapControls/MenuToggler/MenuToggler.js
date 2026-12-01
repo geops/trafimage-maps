@@ -4,8 +4,7 @@ import { makeStyles } from "@mui/styles";
 import PropTypes from "prop-types";
 import useTranslation from "../../../utils/useTranslation";
 import MapButton from "../../MapButton";
-import { ReactComponent as MenuOpen } from "../../../img/sbb/040_hamburgermenu_102_36.svg";
-import { ReactComponent as MenuClosed } from "../../../img/sbb/040_schliessen_104_36.svg";
+import { CloseIcon, MenuIcon } from "../../../img/sbbIcons";
 import { setDisplayMenu } from "../../../model/app/actions";
 
 const useStyles = makeStyles({
@@ -26,7 +25,7 @@ function MenuToggler({ children, ...props }) {
       data-testid="map-controls-menu-toggler"
       {...props}
     >
-      {children ?? (displayMenu ? <MenuClosed /> : <MenuOpen />)}
+      {children ?? (displayMenu ? <CloseIcon /> : <MenuIcon />)}
     </MapButton>
   );
 }

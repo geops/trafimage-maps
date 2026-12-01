@@ -7,10 +7,11 @@ exports[`Header match snapshots 1`] = `
          role="button"
          tabindex="0"
     >
-      <svg focusable="false"
-           class="wkp-login-icon"
+      <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeInherit wkp-login-icon css-1jkovcb-MuiSvgIcon-root"
+           focusable="false"
+           aria-hidden="true"
       >
-        user_92_large.svg
+        user-small.svg
       </svg>
       <span class="wkp-login-text">
         Anmelden
@@ -29,10 +30,11 @@ exports[`Header match snapshots 1`] = `
              class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input css-1ybbvap-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input"
         >
           <span class="makeStyles-currentValue-3">
-            <svg focusable="false"
-                 class="makeStyles-icon-2 makeStyles-icon-6 wkp-single-value-globe"
+            <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeInherit makeStyles-icon-2 makeStyles-icon-6 wkp-single-value-globe css-1jkovcb-MuiSvgIcon-root"
+                 focusable="false"
+                 aria-hidden="true"
             >
-              globe_210_large.svg
+              globe-small.svg
             </svg>
             <span style="padding-top: 1px;">
               Français
@@ -45,14 +47,11 @@ exports[`Header match snapshots 1`] = `
                class="MuiSelect-nativeInput css-yf8vq0-MuiSelect-nativeInput"
                value="fr"
         >
-        <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiSelect-icon MuiSelect-iconOutlined css-1dl46ju-MuiSvgIcon-root-MuiSelect-icon"
+        <svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiSelect-icon MuiSelect-iconOutlined css-1bg9x3m-MuiSvgIcon-root-MuiSelect-icon"
              focusable="false"
              aria-hidden="true"
-             viewbox="0 0 24 24"
-             data-testid="ExpandMoreIcon"
         >
-          <path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z">
-          </path>
+          chevron-small-down-small.svg
         </svg>
         <fieldset aria-hidden="true"
                   class="MuiOutlinedInput-notchedOutline css-1lps3wb-MuiOutlinedInput-notchedOutline"

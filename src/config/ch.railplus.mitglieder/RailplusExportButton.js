@@ -1,6 +1,6 @@
 import React from "react";
 import { PropTypes } from "prop-types";
-import { BsDownload } from "react-icons/bs";
+import { DownloadIcon } from "../../img/sbbIcons";
 import MapButton from "../../components/MapButton";
 import ExportButton from "../../components/ExportButton";
 import { ReactComponent as Loader } from "../../img/loader.svg";
@@ -15,7 +15,7 @@ function BtnCmpt({ isLoading, style, ...props }) {
       {...props}
       style={{ padding: 10, color: "#444", ...(style || {}) }}
     >
-      {isLoading ? <Loader /> : <BsDownload />}
+      {isLoading ? <Loader /> : <DownloadIcon />}
     </MapButton>
   );
 }

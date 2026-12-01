@@ -6,7 +6,7 @@ import { transform } from "ol/proj";
 import { IconButton, List, ListItem } from "@mui/material";
 import { Layer } from "mobility-toolbox-js/ol";
 import { unByKey } from "ol/Observable";
-import { HiArrowUp, HiArrowDown } from "react-icons/hi2";
+import { ArrowDownIcon, ArrowUpIcon } from "../../img/sbbIcons";
 import LayerService from "../../utils/LayerService";
 import { FLOOR_LEVELS } from "../../utils/constants";
 
@@ -266,7 +266,7 @@ class FloorSwitcher extends PureComponent {
                   }
                 }}
               >
-                <HiArrowUp />
+                <ArrowUpIcon />
               </IconButton>
             </ListItem>
             <ListItem
@@ -306,7 +306,7 @@ class FloorSwitcher extends PureComponent {
                   }
                 }}
               >
-                <HiArrowDown />
+                <ArrowDownIcon />
               </IconButton>
             </ListItem>
           </>

@@ -2,9 +2,7 @@ import React, { useMemo } from "react";
 import PropTypes from "prop-types";
 import { Typography } from "@mui/material";
 import { makeStyles } from "@mui/styles";
-import { ReactComponent as PhoneIcon } from "../../img/phone.svg";
-import { ReactComponent as MailIcon } from "../../img/mail.svg";
-import { ReactComponent as PersonIcon } from "../../img/person.svg";
+import { MailIcon, PhoneIcon, UserIcon } from "../../img/sbbIcons";
 import formatPhone from "../../utils/formatPhone";
 
 const useStyles = makeStyles((theme) => {
@@ -60,7 +58,7 @@ function PersonCard({
       {name && (
         <div className={classes.row}>
           <div className={`wkp-person-card-icon ${classes.icon}`}>
-            <PersonIcon />
+            <UserIcon />
           </div>
           <Typography>{`${name} ${
             division ? ` (${division})` : ""

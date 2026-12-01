@@ -11,6 +11,7 @@ delete pkg.devDependencies;
 delete pkg.style;
 delete pkg.eslintConfig;
 delete pkg.private;
+delete pkg.dependencies["patch-package"];
 delete pkg.dependencies["react-styleguidist"];
 
 // Write the good index file import for es6 module loading.

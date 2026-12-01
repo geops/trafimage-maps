@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import { IconButton } from "@mui/material";
 import React from "react";
-import { MdClose } from "react-icons/md";
+import { CloseIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 
 function CloseButton({ children, ...props }) {
@@ -17,7 +17,7 @@ function CloseButton({ children, ...props }) {
       title={t("Schliessen")}
       {...props}
     >
-      {children || <MdClose focusable={false} alt={t("Schliessen")} />}
+      {children || <CloseIcon />}
     </IconButton>
   );
 }

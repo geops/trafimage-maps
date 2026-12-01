@@ -1,6 +1,6 @@
 import React, { PureComponent } from "react";
 import PropTypes from "prop-types";
-import { MdClose } from "react-icons/md";
+import { CloseIcon } from "../../img/sbbIcons";
 import Button from "../Button";
 
 const propTypes = {
@@ -211,7 +211,7 @@ class SearchInput extends PureComponent {
             onClearClick();
           }}
         >
-          <MdClose focusable={false} />
+          <CloseIcon focusable={false} />
         </Button>
         <Button
           className={classNameSearchBt}
