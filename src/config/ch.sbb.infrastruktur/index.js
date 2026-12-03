@@ -8,15 +8,15 @@ import {
   MapsGeneralFilterValues,
   MapsInfraFilter,
   MapsInfraFilterValues,
+  PUE_REGIONEN_LAYER_NAME,
 } from "../../utils/constants";
 
-// eslint-disable-next-line import/prefer-default-export
-export const getInfrastrukturLayers = () => {
-  const netzkarteEisenbahninfrastruktur = new TrafimageMapboxLayer({
+const getInfrastrukturBasemapLayer = () =>
+  new TrafimageMapboxLayer({
     name: INFRASTRUKTUR_LAYER_NAME,
     visible: true,
     zIndex: -1,
-    style: "basemap_infra_bright",
+    style: "basemap_infra_bright_ch.sbb.pue_regionen",
     properties: {
       isBaseLayer: true,
     },
@@ -25,25 +25,37 @@ export const getInfrastrukturLayers = () => {
     },
   });
 
-  const kilometrageLayer = new KilometrageLayer({
-    mapboxLayer: netzkarteEisenbahninfrastruktur,
-  });
-
-  const betriebsRegionen = new MapboxStyleLayer({
-    name: "ch.sbb.betriebsregionen",
-    visible: false,
-    mapboxLayer: netzkarteEisenbahninfrastruktur,
+const getPueRegionenLayer = (mapboxLayer, visible) =>
+  new MapboxStyleLayer({
+    name: PUE_REGIONEN_LAYER_NAME,
+    visible,
+    mapboxLayer,
     styleLayersFilter: ({ metadata }) =>
-      metadata?.[MapsGeneralFilter] ===
-      MapsGeneralFilterValues.OPERATIONAL_REGIONS,
+      metadata?.[MapsGeneralFilter] === MapsGeneralFilterValues.PUE_REGIONEN,
+    queryRenderedLayersFilter: ({ id }) => id === "pue_regionen.stations",
     properties: {
       isQueryable: true,
       hasInfos: true,
       useOverlay: true,
-      popupComponent: "BetriebsRegionenPopup",
-      layerInfoComponent: "BetriebsRegionenLayerInfo",
+      popupComponent: "PueRegionenPopup",
+      description: "ch.sbb.pue_regionen-desc",
     },
   });
+
+export const getPueRegionenLayers = () => {
+  const basemap = getInfrastrukturBasemapLayer();
+  return [basemap, getPueRegionenLayer(basemap, true)];
+};
+
+export const getInfrastrukturLayers = () => {
+  const netzkarteEisenbahninfrastruktur = getInfrastrukturBasemapLayer();
+  const kilometrageLayer = new KilometrageLayer({
+    mapboxLayer: netzkarteEisenbahninfrastruktur,
+  });
+  const pueRegionen = getPueRegionenLayer(
+    netzkarteEisenbahninfrastruktur,
+    false,
+  );
 
   const tochtergesellschaftenSBB = new MapboxStyleLayer({
     name: "ch.sbb.infrastruktur.tochtergesellschaften.group",
@@ -172,7 +184,7 @@ export const getInfrastrukturLayers = () => {
     tochtergesellschaftenSBB,
     grenzen,
     gewässer,
-    betriebsRegionen,
+    pueRegionen,
     kilometrageLayer,
   ];
 };

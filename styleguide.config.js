@@ -56,8 +56,8 @@ module.exports = {
               exampleMode: "hide",
             },
             {
-              name: "Operating Regions",
-              content: "src/examples/Betriebsregionen/README.md",
+              name: "Punctuality Regions",
+              content: "src/examples/Puenktlichkeitsregionen/README.md",
               exampleMode: "hide",
             },
             {
