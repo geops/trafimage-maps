@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useCallback, useEffect, useMemo } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import PropTypes from "prop-types";
 import { unByKey } from "ol/Observable";
@@ -14,6 +14,7 @@ import {
 } from "../../model/app/actions";
 import DrawLayerMenu from "../DrawLayerMenu";
 import { ONLY_WHEN_NOT_LOGGED_IN } from "../../utils/constants";
+import { focusElement } from "../../utils/focus";
 
 const propTypes = {
   menuHeight: PropTypes.number,
@@ -72,12 +73,33 @@ function TopicsMenu({
     });
   }, [activeTopic, topics, permissionInfos]);
 
+  const onKeyDown = useCallback(
+    (evt) => {
+      // Keyboard accessibility: Esc closes the menu when the focus is inside
+      // it, then the menu header (toggle button) gets the focus. Elements
+      // rendered in a portal (dialogs, ...) handle their own Esc key.
+      if (
+        evt.key === "Escape" &&
+        menuOpen &&
+        !evt.defaultPrevented &&
+        evt.currentTarget.contains(evt.target)
+      ) {
+        evt.preventDefault();
+        dispatch(setMenuOpen(false));
+        focusElement(evt.currentTarget.querySelector(".wkp-menu-header"));
+      }
+    },
+    [dispatch, menuOpen],
+  );
+
   if (!topics || !topics.length) {
     return null;
   }
 
   return (
-    <div className="wkp-topics-menu">
+    // The keydown events come from the menu header and the menu content.
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
+    <div className="wkp-topics-menu" onKeyDown={onKeyDown}>
       <TopicsMenuHeader
         isOpen={menuOpen}
         onToggle={() => {

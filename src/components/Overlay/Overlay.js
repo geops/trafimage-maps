@@ -1,7 +1,7 @@
 import React, { useRef, useCallback, useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import PropTypes from "prop-types";
-import { Drawer } from "@mui/material";
+import { Drawer, Portal } from "@mui/material";
 import { makeStyles } from "@mui/styles";
 import { Resizable } from "re-resizable";
 import FeatureInformation from "../FeatureInformation";
@@ -9,11 +9,12 @@ import { setFeatureInfo, setOverlayElement } from "../../model/app/actions";
 import usePrevious from "../../utils/usePrevious";
 import { OVERLAY_MIN_HEIGHT } from "../../utils/constants";
 import useHasScreenSize from "../../utils/useHasScreenSize";
+import { focusElement, isFocusable } from "../../utils/focus";
+
+// Element focused when the sidebar opens, see FeatureInformation.
+const INITIAL_FOCUS_SELECTOR = ".wkp-feature-information-title";
 
 const useStyles = makeStyles((theme) => ({
-  drawerRoot: {
-    position: "absolute !important",
-  },
   drawer: {
     "& .wkp-feature-information": {
       height: "100%",
@@ -161,7 +162,12 @@ function Overlay({
   const dispatch = useDispatch();
   const activeTopic = useSelector((state) => state.app.activeTopic);
   let featureInfo = useSelector((state) => state.app.featureInfo);
+  const map = useSelector((state) => state.app.map);
+  const mapRef = useRef(map);
+  mapRef.current = map;
   const previousFeatureInfo = usePrevious(featureInfo);
+  const previousFocusRef = useRef(null);
+  const paperRef = useCallback((el) => setNode(el), []);
 
   useEffect(() => {
     // Reset the overlay height if another feature is selected on the map
@@ -174,6 +180,54 @@ function Overlay({
     dispatch(setOverlayElement(isMobile ? null : node));
     return () => dispatch(setOverlayElement(null));
   }, [isMobile, node, dispatch]);
+
+  // Keyboard accessibility: the sidebar is not modal (the rest of the app
+  // stays usable and visible to screen readers), so we manage the focus here:
+  // - when the sidebar opens, the focus moves to its title, so a screen
+  //   reader reads it and Tab continues inside the sidebar,
+  // - when it closes (Esc, close button, ...) the focus goes back to the
+  //   element focused before (e.g. the search input), or the map.
+  // The paper node only changes when the sidebar is opened or closed, not
+  // when another feature is displayed in the already opened sidebar.
+  useEffect(() => {
+    if (!node) {
+      return undefined;
+    }
+    const { activeElement } = document;
+    previousFocusRef.current = node.contains(activeElement)
+      ? null
+      : activeElement;
+    focusElement(node.querySelector(INITIAL_FOCUS_SELECTOR) || node);
+
+    return () => {
+      const { activeElement: focused } = document;
+      // Don't steal the focus if the user has already moved it elsewhere.
+      if (focused && focused !== document.body && !node.contains(focused)) {
+        return;
+      }
+      const previous = previousFocusRef.current;
+      focusElement(
+        isFocusable(previous) ? previous : mapRef.current?.getTargetElement?.(),
+      );
+    };
+  }, [node]);
+
+  const onKeyDown = useCallback(
+    (evt) => {
+      // Esc closes the sidebar when the focus is inside it. Elements rendered
+      // in a portal (MUI menus, dialogs, ...) handle their own Esc key.
+      if (
+        evt.key === "Escape" &&
+        !evt.defaultPrevented &&
+        evt.currentTarget.contains(evt.target)
+      ) {
+        evt.preventDefault();
+        evt.stopPropagation();
+        dispatch(setFeatureInfo());
+      }
+    },
+    [dispatch],
+  );
 
   if (!featureInfo || !featureInfo.length) {
     return null;
@@ -199,14 +253,22 @@ function Overlay({
     return null;
   }
   return (
-    <div>
+    // The persistent drawer doesn't use a portal like the modal one, so we
+    // add one to render the overlay outside of its parent (e.g. a menu).
+    <Portal
+      disablePortal={disablePortal}
+      container={() => document.getElementsByClassName("tm-barrier-free")[0]}
+    >
       <Drawer
+        // Not "temporary" (= modal): a modal drawer hides the rest of the app
+        // from screen readers (aria-hidden) and traps the focus.
+        variant="persistent"
+        SlideProps={{ appear: true }}
         transitionDuration={transitionDuration}
         className={`${classes.drawer} ${
           isMobile ? classes.drawerMobile : classes.drawerDesktop
         } ${isSnapSmooth ? classes.drawerMobileSmooth : ""}`}
         classes={{
-          root: classes.drawerRoot,
           paper: isMobile
             ? `${classes.drawerMobilePaper}`
             : `${[
@@ -218,21 +280,11 @@ function Overlay({
         }}
         anchor={isMobile ? "bottom" : "right"}
         open
-        onClose={() => {
-          dispatch(setFeatureInfo());
-        }}
-        ModalProps={{
-          disableEnforceFocus: true,
-          disablePortal,
-          container: !disablePortal
-            ? document.getElementsByClassName("tm-barrier-free")[0]
-            : null,
-          BackdropComponent: () => {
-            return null;
-          },
-        }}
         PaperProps={{
-          ref: (el) => setNode(el),
+          ref: paperRef,
+          elevation: 16,
+          tabIndex: -1,
+          onKeyDown,
         }}
       >
         {isMobile && (
@@ -289,7 +341,7 @@ function Overlay({
         {!isMobile &&
           (children || <FeatureInformation featureInfo={filtered} />)}
       </Drawer>
-    </div>
+    </Portal>
   );
 }
 

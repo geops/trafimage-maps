@@ -84,6 +84,17 @@ describe("StopPlacePopup", () => {
     expect(queryByTestId("stopplace-accessibility")).toBeTruthy();
     expect(queryByText("Ja")).toBeTruthy();
     expect(queryByText(note)).toBeTruthy();
+    // Focusable with Tab, a screen reader reads the legend and the content.
+    expect(queryByTestId("stopplace-accessibility")).toHaveAttribute(
+      "tabindex",
+      "0",
+    );
+    expect(queryByTestId("stopplace-accessibility")).toHaveAccessibleName(
+      "accessibility",
+    );
+    expect(
+      queryByTestId("stopplace-accessibility"),
+    ).toHaveAccessibleDescription(`Ja ${note}`);
     expect(queryByTestId("stopplace-alternative-transport")).toBeFalsy();
     expect(queryByTestId("stopplace-passengerinfo")).toBeFalsy();
     expect(queryByTestId("stopplace-note")).toBeFalsy();

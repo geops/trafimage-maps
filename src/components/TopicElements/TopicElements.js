@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector, useDispatch, useStore } from "react-redux";
 import PropTypes from "prop-types";
 import { EventConsumer } from "@geops/create-react-web-component";
 import BaseLayerSwitcher from "react-spatial/components/BaseLayerSwitcher";
@@ -25,6 +25,7 @@ import TopicsMenu from "../TopicsMenu";
 import Overlay from "../Overlay";
 import { ChevronLeftIcon } from "../../img/sbbIcons";
 import { trackEvent } from "../../utils/trackingUtils";
+import { focusElement } from "../../utils/focus";
 
 const defaultElements = {
   header: false,
@@ -64,6 +65,7 @@ function TopicElements({ history = null }) {
 
   const loginUrl = useSelector((state) => state.app.loginUrl);
   const map = useSelector((state) => state.app.map);
+  const store = useStore();
   const [tabFocus, setTabFocus] = useState(false);
   const [node, setNode] = useState(null);
 
@@ -141,8 +143,24 @@ function TopicElements({ history = null }) {
       classNames.push("map-controls");
     }
 
+    // The ResizeHandler adds the tm-w-* and tm-h-* classes directly to the
+    // node, a new className (e.g. topic change) would remove them until the
+    // next resize. Then the collapsed search would be visible for a moment
+    // and steal the focus of the search toggle button (autoFocus of the
+    // input), see SearchToggle. The values are read without subscribing to
+    // them, re-rendering all the elements on resize causes a ResizeObserver
+    // loop error.
+    const { screenWidth, screenHeight } = store.getState().app;
+    if (screenWidth) {
+      classNames.push(`tm-w-${screenWidth}`);
+    }
+
+    if (screenHeight) {
+      classNames.push(`tm-h-${screenHeight}`);
+    }
+
     return classNames.join(" ");
-  }, [topicClassName, elements]);
+  }, [topicClassName, elements, store]);
 
   const barrierFreeClassName = useMemo(() => {
     const classNames = ["tm-barrier-free"];
@@ -159,6 +177,20 @@ function TopicElements({ history = null }) {
     },
     [dispatch],
   );
+
+  // Keyboard accessibility: Esc closes the base layer switcher (react-spatial
+  // doesn't support it) and the focus goes back to its opener button.
+  const closeBaseLayerSwitcherOnEscape = useCallback((evt) => {
+    const switcher = evt.currentTarget.querySelector(
+      ".rs-base-layer-switcher.rs-open",
+    );
+    if (evt.key !== "Escape" || !switcher) {
+      return;
+    }
+    evt.preventDefault();
+    switcher.querySelector(".rs-base-layer-switcher-close-btn")?.click();
+    focusElement(switcher.querySelector(".rs-opener"));
+  }, []);
 
   if (!activeTopic) {
     return null;
@@ -181,58 +213,16 @@ function TopicElements({ history = null }) {
           onResize={onResize}
         />
       )}
+      {/*
+        Keyboard accessibility: the DOM order of the elements below defines
+        the Tab order, so it follows the visual reading order:
+        menu (top left) > search > header (login, language) > map >
+        map controls > sidebar (overlay) > base layer switcher > footer.
+        The stacking order is handled with z-index in the css, don't reorder
+        these elements to fix a visual overlap. See docs/accessibility.md.
+      */}
       <div className={barrierFreeClassName}>
-        <EventConsumer>
-          {(dispatcher) => (
-            <Map
-              map={map}
-              maxZoom={activeTopic.maxZoom}
-              dispatchHtmlEvent={dispatcher}
-            />
-          )}
-        </EventConsumer>
         <Permalink history={history} readOnly={!elements.permalink} />
-        {elements.search && <Search />}
-        {elements.header && <Header loginUrl={loginUrl} />}
-        {elements.header && <TopicTelephoneInfos />}
-        {elements.popup && <Popup />}
-        {elements.mapControls && (
-          <MapControls
-            menuToggler={elements.menuToggler}
-            geolocation={elements.geolocationButton}
-            fitExtent={elements.fitExtent}
-            floorSwitcher={elements.floorSwitcher}
-          >
-            {activeTopic.mapControls}
-          </MapControls>
-        )}
-        {elements.baseLayerSwitcher && (
-          <BaseLayerSwitcher
-            layers={baseLayers}
-            titles={{
-              button: t("Baselayerwechsel"),
-              openSwitcher: t("Baselayer-Menu öffnen"),
-              closeSwitcher: t("Baselayer-Menu schliessen"),
-            }}
-            layerImages={baseLayerImages}
-            closeButtonImage={<ChevronLeftIcon />}
-            t={t}
-            onLayerButtonClick={(e, layer) => {
-              if (layer) {
-                trackEvent(
-                  {
-                    eventType: "action",
-                    componentName: "layer switch button",
-                    label: t(layer.key),
-                    location: t(activeTopic.name, { lng: "de" }),
-                    variant: t(layer.name || layer.key, { lng: "de" }),
-                  },
-                  activeTopic,
-                );
-              }
-            }}
-          />
-        )}
         <Menu>
           {elements.menu && (
             <TopicsMenu>
@@ -245,8 +235,62 @@ function TopicElements({ history = null }) {
           {elements.trackerMenu && <TrackerMenu />}
           {activeTopic?.menu}
         </Menu>
-        {elements.footer && <Footer />}
+        {elements.search && <Search />}
+        {elements.header && <Header loginUrl={loginUrl} />}
+        {elements.header && <TopicTelephoneInfos />}
+        <EventConsumer>
+          {(dispatcher) => (
+            <Map
+              map={map}
+              maxZoom={activeTopic.maxZoom}
+              dispatchHtmlEvent={dispatcher}
+            />
+          )}
+        </EventConsumer>
+        {elements.popup && <Popup />}
+        {elements.mapControls && (
+          <MapControls
+            menuToggler={elements.menuToggler}
+            geolocation={elements.geolocationButton}
+            fitExtent={elements.fitExtent}
+            floorSwitcher={elements.floorSwitcher}
+          >
+            {activeTopic.mapControls}
+          </MapControls>
+        )}
         {elements.overlay && <Overlay elements={elements} />}
+        {elements.baseLayerSwitcher && (
+          // The keydown events come from the buttons of the base layer switcher.
+          // eslint-disable-next-line jsx-a11y/no-static-element-interactions
+          <div onKeyDown={closeBaseLayerSwitcherOnEscape}>
+            <BaseLayerSwitcher
+              layers={baseLayers}
+              titles={{
+                button: t("Baselayerwechsel"),
+                openSwitcher: t("Baselayer-Menu öffnen"),
+                closeSwitcher: t("Baselayer-Menu schliessen"),
+              }}
+              layerImages={baseLayerImages}
+              closeButtonImage={<ChevronLeftIcon />}
+              t={t}
+              onLayerButtonClick={(e, layer) => {
+                if (layer) {
+                  trackEvent(
+                    {
+                      eventType: "action",
+                      componentName: "layer switch button",
+                      label: t(layer.key),
+                      location: t(activeTopic.name, { lng: "de" }),
+                      variant: t(layer.name || layer.key, { lng: "de" }),
+                    },
+                    activeTopic,
+                  );
+                }
+              }}
+            />
+          </div>
+        )}
+        {elements.footer && <Footer />}
         {activeTopic?.customElements}
         <MainDialog />
       </div>

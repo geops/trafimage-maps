@@ -87,7 +87,17 @@ function FeatureInformation({ featureInfo }) {
         (hideHeader && // For dynamic header rendering (e.g. CASA)
           !hideHeader(feature)) ? (
           <div className="wkp-feature-information-header" aria-live="assertive">
-            <span id={id}>
+            {/* Keyboard accessibility: the title is focusable so it can be
+            read by a screen reader. The Overlay (sidebar) focuses it when it
+            opens, see Overlay.js. */}
+            <span
+              id={id}
+              className="wkp-feature-information-title"
+              role="heading"
+              aria-level={2}
+              // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+              tabIndex={0}
+            >
               {renderTitle
                 ? renderTitle(feature, info.layer, t)
                 : info.layer.name && t(info.layer.name)}
