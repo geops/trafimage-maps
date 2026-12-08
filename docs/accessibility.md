@@ -90,6 +90,10 @@ Use the helpers of [focus.js](../src/utils/focus.js) to move the focus:
 - On macOS, the system setting "Keyboard navigation" (System Settings >
   Keyboard) also defines whether Tab focuses buttons and links in Safari and
   Firefox.
+- Firefox also moves the focus to scrollable containers with Tab (e.g. the
+  content of the topics menu), so they can be scrolled with the arrow keys.
+  Esc handlers must therefore be registered on an element that contains the
+  scrollable container.
 
 ## Tests
 
