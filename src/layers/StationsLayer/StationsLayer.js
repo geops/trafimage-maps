@@ -34,6 +34,7 @@ class StationsLayer extends MapboxStyleLayer {
     this.sourceId = STATIONS_SOURCE_ID;
 
     this.onIdle = this.onIdle.bind(this);
+    this.onDataRendered = this.onDataRendered.bind(this);
     this.ready = false;
   }
 
@@ -50,7 +51,11 @@ class StationsLayer extends MapboxStyleLayer {
       }),
       this.map.on("moveend", () => {
         this.ready = false;
-        this.mapboxLayer.mbMap?.once("idle", this.onIdle);
+        const { mbMap } = this.mapboxLayer;
+        // A pending "datarendered" belongs to the previous extent, the source
+        // is only up to date again after the next onIdle call.
+        mbMap?.off("idle", this.onDataRendered);
+        mbMap?.once("idle", this.onIdle);
       }),
     );
   }
@@ -63,6 +68,7 @@ class StationsLayer extends MapboxStyleLayer {
     const { mbMap } = this.mapboxLayer;
     if (mbMap) {
       mbMap.off("idle", this.onIdle);
+      mbMap.off("idle", this.onDataRendered);
       this.removeSource();
     }
   }
@@ -97,15 +103,19 @@ class StationsLayer extends MapboxStyleLayer {
   onIdle() {
     this.updateSource();
 
-    // We warn the permalink that new data have been rendered.
-    this.mapboxLayer.mbMap?.once("idle", () => {
-      this.ready = true;
+    // We warn the permalink and the stop finders that new data have been rendered.
+    this.mapboxLayer.mbMap?.once("idle", this.onDataRendered);
+  }
 
-      // New data are rendered
-      this.dispatchEvent({
-        type: "datarendered",
-        target: this,
-      });
+  /**
+   * Callback when the updated source has been rendered.
+   */
+  onDataRendered() {
+    this.ready = true;
+
+    this.dispatchEvent({
+      type: "datarendered",
+      target: this,
     });
   }
 
