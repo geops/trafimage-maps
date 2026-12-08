@@ -72,9 +72,10 @@ describe("A link to data", { browser: "!firefox" }, () => {
         a.target = "_self";
       })
       .click();
+    // The statistics portal redirects to a localized URL (e.g. /de/verkehr).
     cy.url().should(
       "match",
-      /https:\/\/reporting\.sbb\.ch\/verkehr\?highlighted=row-243.*/,
+      /https:\/\/reporting\.sbb\.ch\/([a-z]{2}\/)?verkehr\?highlighted=row-243.*/,
     );
   });
 

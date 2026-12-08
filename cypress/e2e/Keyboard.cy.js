@@ -133,9 +133,11 @@ describe("Keyboard accessibility", () => {
     cy.get(".wkp-menu-header").focus().type("{enter}");
     cy.get(".wkp-topics-menu-body").should("be.visible");
     cy.press(Keys.TAB);
+    // Firefox focuses the scrollable container of the menu content first
+    // (keyboard scrolling), the other browsers its first focusable element.
     activeElement().should((el) => {
       expect(
-        !!el.closest(".wkp-topics-menu-body"),
+        !!el.closest(".wkp-topics-menu .wkp-collapsible-vertical"),
         `${el.tagName}.${el.className} in the menu`,
       ).to.equal(true);
     });
