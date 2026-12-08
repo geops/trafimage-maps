@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import Feature from "ol/Feature";
 import { useSelector } from "react-redux";
@@ -31,7 +31,30 @@ const useStyles = makeStyles(() => ({
       padding: "20px 10px",
     },
   },
+  fieldsetContent: flexStyle,
 }));
+
+// Keyboard accessibility: each block of information is focusable, so it can
+// be reached with Tab and read by a screen reader: the legend is read as the
+// name of the group and the content as its description.
+function InfoFieldset({ legend, children, ...props }) {
+  const classes = useStyles();
+  const contentId = useId();
+  return (
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+    <fieldset tabIndex={0} aria-describedby={contentId} {...props}>
+      <legend>{legend}</legend>
+      <div id={contentId} className={classes.fieldsetContent}>
+        {children}
+      </div>
+    </fieldset>
+  );
+}
+
+InfoFieldset.propTypes = {
+  legend: PropTypes.node.isRequired,
+  children: PropTypes.node,
+};
 
 // TODO: The NOVA data is still quite incomplete. For now check the API accessibility note for this hardcoded string. This needs to be improved when the data is updated
 const hardcodedStringForNote =
@@ -93,8 +116,11 @@ const getAccessibility = (value, language, t) => {
     : note;
   return {
     component: (
-      <fieldset key="accessibility" data-testid="stopplace-accessibility">
-        <legend>{t("accessibility")}</legend>
+      <InfoFieldset
+        key="accessibility"
+        data-testid="stopplace-accessibility"
+        legend={t("accessibility")}
+      >
         <Typography>{t(formatStateData(value?.state))}</Typography>
         {hasTranslatedString && (
           <Typography>
@@ -111,7 +137,7 @@ const getAccessibility = (value, language, t) => {
           </Typography>
         )}
         {notTranslatedInfo && <Typography>{notTranslatedInfo}</Typography>}
-      </fieldset>
+      </InfoFieldset>
     ),
     text: `${t("accessibility")}, ${t(formatStateData(value?.state))}${hasTranslatedString ? `, ${t(hardcodedStringForNote)}` : ""}${notTranslatedInfo ? `, ${notTranslatedInfo}` : ""}`,
   };
@@ -128,11 +154,11 @@ const getAlternativeTransport = (value, language, t) => {
   const hasShuttleService = !note && /YES/.test(value?.state);
   return {
     component: (
-      <fieldset
+      <InfoFieldset
         key="alternativeTransport"
         data-testid="stopplace-alternative-transport"
+        legend={t("alternativeTransport")}
       >
-        <legend>{t("alternativeTransport")}</legend>
         {hasShuttleService && (
           <Typography data-testid="stopplace-alternative-transport-state">
             {t("Shuttle-Fahrdienst")}
@@ -143,7 +169,7 @@ const getAlternativeTransport = (value, language, t) => {
             {note}
           </Typography>
         )}
-      </fieldset>
+      </InfoFieldset>
     ),
     text: `${t("alternativeTransport")}, ${hasShuttleService ? `, ${t("Shuttle-Fahrdienst")}` : ""}${note ? `, ${note}` : ""}`,
   };
@@ -157,11 +183,11 @@ const getPassengerInformation = (value, t) => {
   return entries.length
     ? {
         component: (
-          <fieldset
+          <InfoFieldset
             key="passengerInformation"
             data-testid="stopplace-passengerinfo"
+            legend={t("passengerInformation")}
           >
-            <legend>{t("passengerInformation")}</legend>
             {entries.map(([k]) => {
               return (
                 <div key={k} data-testid={`stopplace-passengerinfo-${k}`}>
@@ -169,7 +195,7 @@ const getPassengerInformation = (value, t) => {
                 </div>
               );
             })}
-          </fieldset>
+          </InfoFieldset>
         ),
         text: `${t("passengerInformation")}, ${entries.map(([k]) => t(k)).join(", ")}`,
       }
@@ -182,10 +208,13 @@ const getNote = (value, language, t) => {
 
   return {
     component: (
-      <fieldset key="note" data-testid="stopplace-note">
-        <legend>{t("Hinweise zur Haltestelle")}</legend>
+      <InfoFieldset
+        key="note"
+        data-testid="stopplace-note"
+        legend={t("Hinweise zur Haltestelle")}
+      >
         {text}
-      </fieldset>
+      </InfoFieldset>
     ),
     text: `${t("Hinweise zur Haltestelle")}, ${text}`,
   };
@@ -204,10 +233,13 @@ const getUrl = (value, t) => {
   }
   return {
     component: (
-      <fieldset key="url" data-testid="stopplace-url">
-        <legend>{t("Weitere Informationen")}</legend>
+      <InfoFieldset
+        key="url"
+        data-testid="stopplace-url"
+        legend={t("Weitere Informationen")}
+      >
         <Link href={url}>{niceVal}</Link>
-      </fieldset>
+      </InfoFieldset>
     ),
     text: `${t("Weitere Informationen")}, ${url}`,
   };
@@ -255,7 +287,9 @@ function StopPlacePopup({ feature }) {
         </div>
       ) : (
         <div className={classes.popup} data-testid="stopplace-popup">
-          <Typography>{t("Keine Daten für diese Station")}</Typography>
+          <Typography tabIndex={0}>
+            {t("Keine Daten für diese Station")}
+          </Typography>
         </div>
       ),
       text: [

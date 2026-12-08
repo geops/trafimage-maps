@@ -8,7 +8,7 @@ function Search() {
   const searchContainerRef = useRef();
 
   return (
-    <div className="wkp-search" ref={searchContainerRef}>
+    <div className="wkp-search" role="search" ref={searchContainerRef}>
       <SearchToggle popupAnchor={searchContainerRef?.current}>
         <SearchInput />
       </SearchToggle>

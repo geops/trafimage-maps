@@ -21,6 +21,9 @@ actions. The SVGs come from `@sbb-esta/icons` and are bundled locally. Icons
 are decorative and non-focusable by default; use `alt` for meaningful
 standalone icons and label icon-only buttons on the button itself.
 
+See [keyboard accessibility](./docs/accessibility.md) for the Tab order, the
+focus management and the Esc key.
+
 ## Technologies
 
 - web-component

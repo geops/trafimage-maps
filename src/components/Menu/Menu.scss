@@ -3,7 +3,8 @@
   top: 12px;
   left: 10px;
   max-width: 371px;
-  z-index: 1;
+  // Above the header (z-index 1) which comes after the menu in the DOM (tab order).
+  z-index: 2;
   right: 10px;
 }
 
