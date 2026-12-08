@@ -171,7 +171,7 @@ function NetzkartePopup({ feature, coordinate }) {
         <span className="wkp-projection-label">{projection.label}</span>
         <span>{`${t("Länge")} (X): ${formatedCoords[0]}`}</span>
         <span>{`${t("Breite")} (Y): ${formatedCoords[1]}`}</span>
-        {altitude && <span>{`${t("Höhe")}: ${altitude}m`}</span>}
+        {altitude ? <span>{`${t("Höhe")}: ${altitude}m`}</span> : null}
       </div>
     </>
   );

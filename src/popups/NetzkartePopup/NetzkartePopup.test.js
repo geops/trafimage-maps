@@ -41,6 +41,49 @@ describe("NetzkartePopup", () => {
     );
   });
 
+  test.each([undefined, null, 0])(
+    "does not display an altitude for %s",
+    (altitude) => {
+      const feature = new Feature(
+        new Polygon([
+          [
+            [2, 2],
+            [3, 3],
+            [4, 4],
+          ],
+        ]),
+      );
+      feature.set("altitude", altitude);
+      const { container } = render(
+        <Provider store={store}>
+          <NetzkartePopup feature={feature} coordinate={[2.5, 2.5]} />
+        </Provider>,
+      );
+      expect(
+        container.querySelector(".wkp-coordinates-infos").textContent,
+      ).toBe("Länge (X): 3Breite (Y): 3");
+    },
+  );
+
+  test.each([435, -10])("displays altitude %s with its unit", (altitude) => {
+    const feature = new Feature(
+      new Polygon([
+        [
+          [2, 2],
+          [3, 3],
+          [4, 4],
+        ],
+      ]),
+    );
+    feature.set("altitude", altitude);
+    render(
+      <Provider store={store}>
+        <NetzkartePopup feature={feature} coordinate={[2.5, 2.5]} />
+      </Provider>,
+    );
+    expect(screen.getByText(`Höhe: ${altitude}m`)).toBeInTheDocument();
+  });
+
   test("displays airport label.", () => {
     const feature = new Feature(
       new Polygon([
