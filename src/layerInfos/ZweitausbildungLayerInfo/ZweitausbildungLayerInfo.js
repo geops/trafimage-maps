@@ -20,7 +20,7 @@ function ZweitausbildungLayerInfo({ properties: layer }) {
       {!!legend && (
         <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
           <img
-            width={382}
+            width={60}
             src={`${staticFilesUrl}/img/layers/zweitausbildung/${legend.image}`}
             alt={t(legend.name)}
           />
