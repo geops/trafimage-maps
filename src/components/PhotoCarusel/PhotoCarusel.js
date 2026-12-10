@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import PropTypes from "prop-types";
 import makeStyles from "@mui/styles/makeStyles";
-import { ZoomIn } from "@mui/icons-material";
+import { ZoomInIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import useHasScreenSize from "../../utils/useHasScreenSize";
 import Pagination from "../Pagination";
@@ -143,7 +143,7 @@ function PhotoCarusel({
           <Photo src={photos[currentPhotoIndex]} />
           <div className={classes.imageOverlay}>
             <div className={classes.zoomInIcon}>
-              <ZoomIn />
+              <ZoomInIcon />
             </div>
           </div>
         </button>

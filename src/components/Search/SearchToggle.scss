@@ -30,7 +30,6 @@
   svg {
     height: 25px;
     width: 25px;
-    fill: $brand-grey;
   }
 
   span {
@@ -39,10 +38,6 @@
 
   &:hover {
     color: $brand-primary-hover;
-
-    svg {
-      fill: $brand-primary-hover;
-    }
   }
 }
 

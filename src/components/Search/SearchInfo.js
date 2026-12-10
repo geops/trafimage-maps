@@ -15,10 +15,11 @@ import {
   Typography,
 } from "@mui/material";
 import useTranslation from "../../utils/useTranslation";
-import { ReactComponent as QuestionIcon } from "../../img/circleQuestionMark.svg";
+import { HelpIcon } from "../../img/sbbIcons";
 import { setSearchInfoOpen } from "../../model/app/actions";
 import CloseButton from "../CloseButton";
 import { trackEvent } from "../../utils/trackingUtils";
+import { focusElement } from "../../utils/focus";
 
 const useStyles = makeStyles((theme) => {
   return {
@@ -120,20 +121,36 @@ function SearchInfo() {
     }
   }, [searchOpen, screenWidth, dispatch]);
 
+  const onKeyDown = useCallback(
+    (evt) => {
+      // Keyboard accessibility: Esc closes the popup (and only the popup, not
+      // the search, see SearchToggle) and the focus goes back to the button.
+      if (evt.key === "Escape" && searchInfoOpen) {
+        evt.preventDefault();
+        dispatch(setSearchInfoOpen(false));
+        focusElement(anchorEl.current);
+      }
+    },
+    [dispatch, searchInfoOpen],
+  );
+
   if (["s", "xs"].includes(screenWidth)) {
     return null;
   }
 
   return (
-    <div className={classes.searchInfoOuterWrapper}>
+    // The keydown events come from the button and the popup.
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
+    <div className={classes.searchInfoOuterWrapper} onKeyDown={onKeyDown}>
       <div className={classes.searchInfoInnerWrapper}>
         <IconButton
           className={classes.searchInfoBtn}
           onClick={togglePopup}
           title={t("Suche-Info")}
+          aria-expanded={searchInfoOpen}
           ref={anchorEl}
         >
-          <QuestionIcon />
+          <HelpIcon />
         </IconButton>
         {anchorEl && (
           <Popper

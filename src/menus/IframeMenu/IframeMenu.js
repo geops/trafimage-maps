@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 import { useSelector, useDispatch } from "react-redux";
 import { IconButton } from "@mui/material";
 import { makeStyles } from "@mui/styles";
-import { MdClose } from "react-icons/md";
+import { CloseIcon } from "../../img/sbbIcons";
 import Overlay from "../../components/Overlay/Overlay";
 import { setDisplayMenu, setFeatureInfo } from "../../model/app/actions";
 import { OVERLAY_MIN_HEIGHT } from "../../utils/constants";
@@ -171,7 +171,7 @@ function IframeMenu({
               dispatch(setFeatureInfo());
             }}
           >
-            <MdClose focusable={false} alt="Close" />
+            <CloseIcon />
           </IconButton>
           <div
             className={`${classes.menuContent} ${classes.menuContentMobile}`}

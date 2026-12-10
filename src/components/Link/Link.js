@@ -1,7 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { Link as MuiLink } from "@mui/material";
-import { ReactComponent as LinkIcon } from "./Link.svg";
+import { ExternalLinkIcon } from "../../img/sbbIcons";
 
 const propTypes = {
   href: PropTypes.string.isRequired,
@@ -30,7 +30,7 @@ function Link({ href, children, className = "" }) {
       }}
     >
       <span>{children}</span>
-      <LinkIcon />
+      <ExternalLinkIcon style={{ fontSize: 20 }} />
     </MuiLink>
   );
 }

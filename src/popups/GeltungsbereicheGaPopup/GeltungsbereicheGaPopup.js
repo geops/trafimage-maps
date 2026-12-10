@@ -10,7 +10,6 @@ import {
   ListItemText,
   ListItemIcon,
 } from "@mui/material";
-import { FaCircle } from "react-icons/fa";
 import useTranslation from "../../utils/useTranslation";
 import GeltungsbereicheLegend, { getLegends } from "./GeltungsbereicheLegend";
 import { infos } from "../../layerInfos/GeltungsbereicheLayerInfo/GeltungsbereicheLayerInfo";
@@ -171,7 +170,9 @@ function GeltungsbereichePopup({
               return (
                 <ListItem className={classes.listItem} key={product}>
                   <ListItemIcon className={classes.listItemIcon}>
-                    <FaCircle size={7} />
+                    <svg width="7" height="7" aria-hidden="true">
+                      <circle cx="3.5" cy="3.5" r="3.5" fill="currentColor" />
+                    </svg>
                   </ListItemIcon>
                   <ListItemText primaryTypographyProps={{ variant: "body1" }}>
                     {

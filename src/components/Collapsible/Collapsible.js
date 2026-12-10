@@ -29,25 +29,40 @@ class Collapsible extends PureComponent {
     super(props);
     this.ref = React.createRef();
     this.state = {
-      isHidden: false,
+      isHidden: props.isCollapsed,
     };
   }
 
   componentDidUpdate() {
-    const { isCollapsed, transitionDuration } = this.props;
-    const { isHidden } = this.state;
-    if (isHidden !== isCollapsed) {
-      window.clearTimeout(this.timeout);
-      const duration = isCollapsed ? transitionDuration : 0;
-      this.timeout = window.setTimeout(
-        () => this.setState({ isHidden: isCollapsed }),
-        duration,
-      );
-    }
+    this.updateHidden();
   }
 
   componentWillUnmount() {
     window.clearTimeout(this.timeout);
+  }
+
+  // Keyboard accessibility: the children are removed once the collapse
+  // transition is finished, so they can't be focused while invisible.
+  // Re-renders during the transition must not postpone it.
+  updateHidden() {
+    const { isCollapsed, transitionDuration } = this.props;
+    const { isHidden } = this.state;
+    if (this.pendingIsHidden === isCollapsed) {
+      return;
+    }
+    window.clearTimeout(this.timeout);
+    this.pendingIsHidden = undefined;
+    if (isHidden === isCollapsed) {
+      return;
+    }
+    this.pendingIsHidden = isCollapsed;
+    this.timeout = window.setTimeout(
+      () => {
+        this.pendingIsHidden = undefined;
+        this.setState({ isHidden: isCollapsed });
+      },
+      isCollapsed ? transitionDuration : 0,
+    );
   }
 
   render() {
@@ -57,7 +72,6 @@ class Collapsible extends PureComponent {
       isCollapsed,
       maxHeight,
       maxWidth,
-      transitionDuration,
       type,
       hideScrollbar,
     } = this.props;
@@ -69,15 +83,6 @@ class Collapsible extends PureComponent {
     } else {
       style.maxHeight = isCollapsed ? 0 : maxHeight;
       style.height = isCollapsed ? 0 : undefined;
-    }
-
-    if (isHidden !== isCollapsed) {
-      const duration = isCollapsed ? transitionDuration : 0;
-      window.clearTimeout(this.timeout);
-      this.timeout = window.setTimeout(
-        () => this.setState({ isHidden: isCollapsed }),
-        duration,
-      );
     }
 
     return (

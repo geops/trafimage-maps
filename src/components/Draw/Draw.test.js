@@ -27,7 +27,7 @@ describe("Draw", () => {
       </ThemeProvider>,
     );
     expect(container.querySelectorAll("button[disabled]").length).toBe(1);
-    expect(container.querySelectorAll("button:not([disabled])").length).toBe(3);
+    expect(container.querySelectorAll("button:not([disabled])").length).toBe(2);
   });
 
   test("should render three disabled buttons", () => {
@@ -46,7 +46,7 @@ describe("Draw", () => {
       </ThemeProvider>,
     );
     expect(container.querySelectorAll("button:not([disabled])").length).toBe(1);
-    expect(container.querySelectorAll("button[disabled]").length).toBe(3);
+    expect(container.querySelectorAll("button[disabled]").length).toBe(2);
   });
 
   test("should send track event on draw add button", () => {

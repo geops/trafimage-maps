@@ -5,7 +5,7 @@ import RsFitExtent from "react-spatial/components/FitExtent";
 import useTranslation from "../../../utils/useTranslation";
 import MapButton from "../../MapButton";
 import { SWISS_EXTENT } from "../../../utils/constants";
-import { ReactComponent as SwissBounds } from "../../../img/swissbounds.svg";
+import { SwitzerlandIcon } from "../../../img/sbbIcons";
 import { trackEvent } from "../../../utils/trackingUtils";
 
 const useStyles = makeStyles((theme) => ({
@@ -53,7 +53,7 @@ function FitExtent() {
         extent={SWISS_EXTENT}
         className={classes.rsFitExtent}
       >
-        <SwissBounds focusable={false} />
+        <SwitzerlandIcon focusable={false} />
       </RsFitExtent>
     </MapButton>
   );

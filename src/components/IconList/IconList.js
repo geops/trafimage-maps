@@ -1,7 +1,7 @@
 import React, { PureComponent, createRef } from "react";
 import ReactDOM from "react-dom";
 import PropTypes from "prop-types";
-import { FaCaretUp, FaCaretDown } from "react-icons/fa";
+import { ChevronDownIcon, ChevronUpIcon } from "../../img/sbbIcons";
 import Button from "../Button";
 import List from "../List";
 
@@ -210,9 +210,9 @@ class IconList extends PureComponent {
           </div>
           <div className="pe-caret">
             {iconListVis ? (
-              <FaCaretUp focusable={false} />
+              <ChevronUpIcon focusable={false} />
             ) : (
-              <FaCaretDown focusable={false} />
+              <ChevronDownIcon focusable={false} />
             )}
           </div>
         </Button>

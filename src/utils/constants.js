@@ -19,8 +19,6 @@ export const TRACK_NEW_DRAW_ACTION = "clickNewDraw";
 export const TRACK_SHARE_PERMALINK_ACTION = "clickSharePermalink";
 export const TRACK_SHARE_MAIL_ACTION = "clickShareMail";
 export const TRACK_SHARE_DL_ACTION = "clickShareDownload";
-export const TRACK_SHARE_FB_ACTION = "clickShareFacebook";
-export const TRACK_SHARE_TW_ACTION = "clickShareTwitter";
 
 // Layer names
 export const DATA_LAYER_NAME = "ch.sbb.netzkarte.data";

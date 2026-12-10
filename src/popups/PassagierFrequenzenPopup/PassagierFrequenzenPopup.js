@@ -2,7 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import Feature from "ol/Feature";
 import { Typography, Link } from "@mui/material";
-import { ReactComponent as LinkIcon } from "../../components/Link/Link.svg";
+import { ExternalLinkIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 
 const propTypes = {
@@ -46,7 +46,7 @@ function PassagierFrequenzenPopup({ feature }) {
               target="_blank"
               style={{ textDecoration: "none" }}
             >
-              data.sbb.ch <LinkIcon />
+              data.sbb.ch <ExternalLinkIcon />
             </Link>
           </Typography>
         ) : null}

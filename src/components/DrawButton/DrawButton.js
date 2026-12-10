@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import { useSelector } from "react-redux";
 import IconButton from "@mui/material/IconButton";
 import useTranslation from "../../utils/useTranslation";
-import { ReactComponent as Pencil } from "../../img/pencil.svg";
+import { PenIcon } from "../../img/sbbIcons";
 
 function DrawButton({ children, onClick, ...buttonProps }) {
   const mapsetUrl = useSelector((state) => state.app.mapsetUrl);
@@ -24,7 +24,7 @@ function DrawButton({ children, onClick, ...buttonProps }) {
       }}
       {...buttonProps}
     >
-      {children || <Pencil focusable={false} />}
+      {children || <PenIcon focusable={false} />}
     </IconButton>
   );
 }
