@@ -7,7 +7,10 @@ import { getRailplusLayers } from "./ch.railplus.mitglieder";
 import { getNetzkarteLayers } from "./ch.sbb.netzkarte";
 // import constructionLayers from "./ch.sbb.construction";
 import { getHandicapLayers } from "./ch.sbb.handicap";
-import { getInfrastrukturLayers } from "./ch.sbb.infrastruktur";
+import {
+  getInfrastrukturLayers,
+  getPueRegionenLayers,
+} from "./ch.sbb.infrastruktur";
 import { getEnergieLayers } from "./ch.sbb.energie";
 import { getTarifverbundkarteLayers } from "./ch.sbb.tarifverbundkarte.public";
 import { getRegionenkartePublicLayers } from "./ch.sbb.regionenkarte.public";
@@ -29,11 +32,9 @@ import GeltungsbereicheTopicMenu from "../menus/GeltungsbereicheTopicMenu";
 import StsMenu from "../menus/StsMenu";
 import {
   DV_KEY,
-  INFRASTRUKTUR_LAYER_NAME,
-  MapsGeneralFilter,
-  MapsGeneralFilterValues,
   ONLY_WHEN_NOT_LOGGED_IN,
   PDF_DOWNLOAD_EVENT_TYPE,
+  PUE_REGIONEN_LAYER_NAME,
   RAILPLUS_EXPORTBTN_ID,
 } from "../utils/constants";
 import DvMenu from "../menus/DirektverbindungenMenu/DvMenu";
@@ -47,7 +48,6 @@ import { getFunkmesswagenLayers } from "./ch.sbb.funkmesswagen";
 import MesswagenFollowButton from "./ch.sbb.funkmesswagen/MesswagenFollowButton";
 import { MesswagenPopup } from "../popups";
 import StsMenuToggler from "./ch.sbb.sts/StsMenuToggler/StsMenuToggler";
-import MapboxStyleLayer from "../layers/MapboxStyleLayer";
 import { getDirektverbindungenSingleLayers } from "./ch.sbb.direktverbindungen.single";
 
 export const defaultElements = {
@@ -120,34 +120,35 @@ export const getTopics = () => {
       popup: true,
     },
     layers: getInfrastrukturLayers(),
+    modifyFeatureInfo: (infos) => {
+      const stationInfo = infos.find(
+        ({ layer, features }) =>
+          layer.name === PUE_REGIONEN_LAYER_NAME && features.length,
+      );
+      if (!stationInfo) {
+        return infos;
+      }
+
+      const stationIds = new Set();
+      const features = stationInfo.features.filter((feature) => {
+        const id = feature.get("pue_uic") ?? feature.getId() ?? feature;
+        if (stationIds.has(id)) {
+          return false;
+        }
+        stationIds.add(id);
+        return true;
+      });
+      return [{ ...stationInfo, features }];
+    },
     projection: "EPSG:3857",
     layerInfoComponent: "InfrastrukturTopicInfo",
     searches: defaultSearches,
   };
 
-  const netzkarteEisenbahninfrastruktur = infrastruktur.layers.find(
-    (l) => l.name === INFRASTRUKTUR_LAYER_NAME,
-  );
-  // Clone layer to set visibility true by default for appName="betriebsregionen" [TRAFDIV-421]
-  const betriebsRegionenVisible = new MapboxStyleLayer({
-    name: "ch.sbb.betriebsregionen",
-    visible: true,
-    mapboxLayer: netzkarteEisenbahninfrastruktur,
-    styleLayersFilter: ({ metadata }) =>
-      metadata?.[MapsGeneralFilter] ===
-      MapsGeneralFilterValues.OPERATIONAL_REGIONS,
-    properties: {
-      isQueryable: true,
-      hasInfos: true,
-      useOverlay: true,
-      popupComponent: "BetriebsRegionenPopup",
-      layerInfoComponent: "BetriebsRegionenLayerInfo",
-    },
-  });
-
-  const betriebsregionen = {
-    name: "ch.sbb.infrastruktur",
-    key: "ch.sbb.infrastruktur",
+  const puenktlichkeitsregionen = {
+    name: PUE_REGIONEN_LAYER_NAME,
+    key: infrastruktur.key,
+    maxZoom: infrastruktur.maxZoom,
     elements: {
       ...defaultElements,
       header: false,
@@ -155,8 +156,9 @@ export const getTopics = () => {
       drawMenu: false,
       popup: true,
     },
-    layers: [netzkarteEisenbahninfrastruktur, betriebsRegionenVisible],
-    projection: "EPSG:3857",
+    layers: getPueRegionenLayers(),
+    projection: infrastruktur.projection,
+    modifyFeatureInfo: infrastruktur.modifyFeatureInfo,
   };
 
   const regionenkartePublic = {
@@ -549,7 +551,7 @@ export const getTopics = () => {
       messwagen,
     ],
     stelen: [netzkarteStelen],
-    betriebsregionen: [betriebsregionen],
+    puenktlichkeitsregionen: [puenktlichkeitsregionen],
   };
 };
 

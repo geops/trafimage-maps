@@ -1,4 +1,4 @@
-Example for the _Operating regions_ topic.
+Example for the _Punctuality regions_ embed.
 
 ```js
 import "trafimage-maps";
@@ -10,7 +10,7 @@ const App = () => {
     <>
       <div className="container">
         <trafimage-maps
-          appName="betriebsregionen"
+          appName="puenktlichkeitsregionen"
           apiKey={apiKey}
           width="100%"
           height="500px"
@@ -19,7 +19,7 @@ const App = () => {
       <br />
       <Editor
         code={getHtmlPageCode(
-          `<!--Please contact sbb_map@geops.ch for your own API key-->\n      <trafimage-maps\n\tappName="betriebsregionen"\n\tapiKey="${window.apiKey}"\n      />`,
+          `<!--Please contact sbb_map@geops.ch for your own API key-->\n      <trafimage-maps\n\tappName="puenktlichkeitsregionen"\n\tapiKey="${window.apiKey}"\n      />`,
         )}
         onChange={(code) => null} //setCode(code)}
       />

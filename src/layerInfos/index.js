@@ -1,4 +1,3 @@
-import BetriebsRegionenLayerInfo from "./BetriebsRegionenLayerInfo";
 import BuslinesLayerInfo from "./BuslinesLayerInfo";
 import ConstructionLayerInfo from "./ConstructionLayerInfo";
 import ConstructionTopicInfo from "./ConstructionTopicInfo";
@@ -36,7 +35,6 @@ import IsbNormalspurLayerInfo from "./IsbNormalspurLayerInfo";
 import MesswagenTopicInfo from "./MesswagenTopicInfo";
 import MesswagenPhotosLayerInfo from "./MesswagenPhotosLayerInfo";
 
-export { default as BetriebsRegionenLayerInfo } from "./BetriebsRegionenLayerInfo";
 export { default as BuslinesLayerInfo } from "./BuslinesLayerInfo";
 export { default as ConstructionLayerInfo } from "./ConstructionLayerInfo";
 export { default as ConstructionTopicInfo } from "./ConstructionTopicInfo";
@@ -74,7 +72,6 @@ export { default as MesswagenTopicInfo } from "./MesswagenTopicInfo";
 export { default as MesswagenPhotosLayerInfo } from "./MesswagenPhotosLayerInfo";
 
 export default {
-  BetriebsRegionenLayerInfo,
   BuslinesLayerInfo,
   ConstructionLayerInfo,
   ConstructionTopicInfo,
