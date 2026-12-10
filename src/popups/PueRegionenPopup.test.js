@@ -40,7 +40,7 @@ function renderPopup(language, properties) {
     getSource: (id) =>
       id === "ch.sbb.pue_regionen" ? { url: tileJsonUrl } : undefined,
   };
-  render(
+  return render(
     <PueRegionenPopup
       feature={new Feature(properties)}
       layer={layer}
@@ -80,6 +80,40 @@ test.each([
     ).toBeInTheDocument();
   },
 );
+
+test("shows station details before one separator and punctuality details after it", async () => {
+  const { container } = renderPopup("de", {
+    pue_bahnhof: "Zürich HB",
+    pue_region: "ROT",
+    pue_isb: "SBB",
+    pue_bezugszeitraum: "2026-06",
+    pue_puenktlichkeit: "93,3%",
+    pue_puenktlichkeit_rv: "92,3%",
+    pue_messungen_rv: 3780,
+    pue_puenktlichkeit_fv: "97,2%",
+    pue_messungen_fv: 140,
+    pue_typ: "nur_SBB",
+  });
+
+  await screen.findByText("Nur SBB-Züge berücksichtigt.");
+  expect(
+    Array.from(container.querySelectorAll("dt, hr"), (element) =>
+      element.matches("hr") ? "separator" : element.textContent,
+    ),
+  ).toEqual([
+    "Bahnhof",
+    "Region",
+    "Infrastrukturbetreiber",
+    "separator",
+    "Bezugszeitraum",
+    "Pünktlichkeit",
+    "Pünktlichkeit Regionalverkehr",
+    "Anzahl Messungen Regionalverkehr",
+    "Pünktlichkeit Fernverkehr",
+    "Anzahl Messungen Fernverkehr",
+    "Bemerkungen",
+  ]);
+});
 
 test("omits unfilled fields and headings but retains zero measurements", async () => {
   renderPopup("en", {

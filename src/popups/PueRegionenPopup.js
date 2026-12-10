@@ -6,16 +6,16 @@ import { Divider, Stack, Typography } from "@mui/material";
 import { PUE_REGIONEN_LAYER_NAME } from "../utils/constants";
 
 const groups = [
+  ["pue_bahnhof", "pue_region", "pue_isb"],
   [
-    "pue_bahnhof",
-    "pue_puenktlichkeit",
-    "pue_region",
-    "pue_isb",
     "pue_bezugszeitraum",
+    "pue_puenktlichkeit",
+    "pue_puenktlichkeit_rv",
+    "pue_messungen_rv",
+    "pue_puenktlichkeit_fv",
+    "pue_messungen_fv",
+    "pue_typ",
   ],
-  ["pue_puenktlichkeit_rv", "pue_messungen_rv"],
-  ["pue_puenktlichkeit_fv", "pue_messungen_fv"],
-  ["pue_typ"],
 ];
 
 // Promise of the "geops.pue_regionen.translations" metadata, keyed by TileJSON url.
