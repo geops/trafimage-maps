@@ -70,7 +70,9 @@ describe("Funkmesswagen topic", () => {
 
     // footer
     cy.get(".wkp-footer").should("exist");
-    cy.get(".wkp-share-menu").should("not.exist");
+
+    cy.get(".wkp-menu-header").click();
+    cy.get(".wkp-share-menu").should("be.visible");
     cy.get(".wkp-draw-menu").should("not.exist");
   });
 

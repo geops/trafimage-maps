@@ -514,7 +514,6 @@ export const getTopics = () => {
     elements: {
       ...defaultElements,
       drawMenu: false,
-      shareMenu: false,
     },
     hideInLayerTree: ONLY_WHEN_NOT_LOGGED_IN,
     mapControls: <MesswagenFollowButton />,
