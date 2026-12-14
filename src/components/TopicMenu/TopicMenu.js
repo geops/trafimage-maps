@@ -100,6 +100,7 @@ class TopicMenu extends PureComponent {
       <div className={className}>
         <LockIcon
           focusable={false}
+          sx={{ fontSize: 18, marginTop: "2px" }}
           title={t("Vertraulich/ Nur SBB-intern verfügbar")}
         />
       </div>
