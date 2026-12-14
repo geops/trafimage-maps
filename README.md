@@ -46,10 +46,6 @@ Install:
 yarn install
 ```
 
-Installation applies a patch to `react-spatial` 1.12.3 so the route icon uses
-the vehicle type's default text color when the API does not provide one. Remove
-the patch when upgrading to a version that includes this fix.
-
 Start:
 
 ```bash
