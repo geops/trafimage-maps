@@ -93,7 +93,7 @@ export default {
     shortname: "IR 16",
     color: "#9F6F32",
   },
-  "Biel/Bienne – Zürich HB  ": {
+  "Biel/Bienne – Zürich HB(– St.Gallen)": {
     property: "hauptlinie",
     shortname: "IR 55",
     color: "#a49d19",
@@ -154,6 +154,11 @@ export default {
     color: "#8781BD",
   },
 
+  "Alpine Express Lines: St. Gallen – Rapperswil – Arth-Goldau – Luzern – Arth-Goldau – Flüelen – Gotthard-Bergstrecke – Bellinzona – Locarno":
+    {
+      property: "touristische_linie",
+      color: "#a0522d",
+    },
   "Bernina Express: Chur – Poschiavo – Tirano (– Lugano mit Bus)": {
     property: "touristische_linie",
     color: "#7c00ff",
