@@ -1,7 +1,6 @@
 import RegionenkarteSegmentPopup from "./RegionenkarteSegmentPopup";
 import RegionenkarteIntersectionPopup from "./RegionenkarteIntersectionPopup";
 import BahnhofplanPopup from "./BahnhofplanPopup";
-import BetriebsRegionenPopup from "./BetriebsRegionenPopup";
 import BusLinePopup from "./BusLinePopup";
 import CasaRoutePopup from "./CasaRoutePopup";
 import HandicapPopup from "./HandicapPopup";
@@ -23,6 +22,7 @@ import DvPopup from "./DirektverbindungenPopup";
 import IsbPopup from "./IsbPopup";
 import GeltungsbereicheGaPopup from "./GeltungsbereicheGaPopup";
 import PunctualityPopup from "./PunctualityPopup";
+import PueRegionenPopup from "./PueRegionenPopup";
 import RailplusPopup from "./RailplusPopup";
 import StopPlacePopup from "./StopPlacePopup";
 import SchmalspurPopup from "./SchmalspurPopup";
@@ -32,7 +32,6 @@ import MesswagenPhotosPopup from "./MesswagenPhotosPopup";
 export { default as RegionenkarteSegmentPopup } from "./RegionenkarteSegmentPopup";
 export { default as RegionenkarteIntersectionPopup } from "./RegionenkarteIntersectionPopup";
 export { default as BahnhofplanPopup } from "./BahnhofplanPopup";
-export { default as BetriebsRegionenPopup } from "./BetriebsRegionenPopup";
 export { default as BusLinePopup } from "./BusLinePopup";
 export { default as CasaRoutePopup } from "./CasaRoutePopup";
 export { default as HandicapPopup } from "./HandicapPopup";
@@ -54,6 +53,7 @@ export { default as DvPopup } from "./DirektverbindungenPopup";
 export { default as IsbPopup } from "./IsbPopup";
 export { default as GeltungsbereicheGaPopup } from "./GeltungsbereicheGaPopup";
 export { default as PunctualityPopup } from "./PunctualityPopup";
+export { default as PueRegionenPopup } from "./PueRegionenPopup";
 export { default as RailplusPopup } from "./RailplusPopup";
 export { default as StopPlacePopup } from "./StopPlacePopup";
 export { default as SchmalspurPopup } from "./SchmalspurPopup";
@@ -62,7 +62,6 @@ export { default as MesswagenPhotosPopup } from "./MesswagenPhotosPopup";
 
 export default {
   BahnhofplanPopup,
-  BetriebsRegionenPopup,
   BusLinePopup,
   CasaRoutePopup,
   HandicapPopup,
@@ -86,6 +85,7 @@ export default {
   IsbPopup,
   GeltungsbereicheGaPopup,
   PunctualityPopup,
+  PueRegionenPopup,
   RailplusPopup,
   StopPlacePopup,
   SchmalspurPopup,

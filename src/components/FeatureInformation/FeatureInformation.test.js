@@ -7,6 +7,7 @@ import VectorSource from "ol/source/Vector";
 import { Feature } from "ol";
 import { Point, Polygon } from "ol/geom";
 import { Layer } from "mobility-toolbox-js/ol";
+import { getInfrastrukturLayers } from "../../config/ch.sbb.infrastruktur";
 import highlightPointStyle from "../../utils/highlightPointStyle";
 import FeatureInformation from ".";
 
@@ -451,5 +452,35 @@ describe("FeatureInformation", () => {
       );
       expect(container.innerHTML).toMatchSnapshot();
     });
+  });
+
+  test("shows the selected station in the punctuality regions sidebar", () => {
+    const layer = getInfrastrukturLayers().find(
+      ({ name }) => name === "ch.sbb.pue_regionen",
+    );
+    layer.visible = true;
+    expect(layer.get("useOverlay")).toBe(true);
+    const station = new Feature({
+      geometry: new Point([2, 2]),
+      pue_bahnhof: "Zürich HB",
+    });
+    const { getByRole, getByText } = render(
+      <Provider store={store}>
+        <FeatureInformation
+          featureInfo={[
+            {
+              features: [station],
+              layer,
+              coordinate: [2, 2],
+            },
+          ]}
+        />
+      </Provider>,
+    );
+
+    expect(
+      getByRole("dialog", { name: "ch.sbb.pue_regionen" }),
+    ).toBeInTheDocument();
+    expect(getByText("Zürich HB")).toBeInTheDocument();
   });
 });

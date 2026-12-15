@@ -9,6 +9,7 @@ describe("TrafimageMapboxLayer", () => {
 
   test("should apply transformRequest options when loading a new style", async () => {
     const fetchSpy = jest.spyOn(global, "fetch").mockResolvedValue({
+      ok: true,
       json: () => Promise.resolve({}),
     });
     const transformRequest = jest.fn((url) => ({
@@ -46,6 +47,30 @@ describe("TrafimageMapboxLayer", () => {
         headers: { Authorization: "Bearer token" },
         signal: expect.any(AbortSignal),
       }),
+    );
+  });
+
+  test("does not apply an HTTP error response as a style", async () => {
+    const json = jest.fn().mockResolvedValue({});
+    jest.spyOn(global, "fetch").mockResolvedValue({
+      ok: false,
+      status: 404,
+      json,
+    });
+    const log = jest.spyOn(console, "log").mockImplementation(() => {});
+    const layer = new TrafimageMapboxLayer({ style: "style-a" });
+    const applyStyle = jest.spyOn(layer, "applyStyle");
+    const url = "https://example.com/styles/style-a/style.json";
+
+    layer.loadStyle(url);
+    await flushPromises();
+
+    expect(json).not.toHaveBeenCalled();
+    expect(applyStyle).not.toHaveBeenCalled();
+    expect(log).toHaveBeenCalledWith(
+      expect.stringContaining("Loading of mapbox style failed"),
+      url,
+      new Error("HTTP 404"),
     );
   });
 });

@@ -35,6 +35,7 @@ export const NETZKARTE_DARK_LAYER_NAME = "ch.sbb.netzkarte.dark";
 export const BAHNHOFPLAENE_LAYER_NAME = "ch.sbb.bahnhofplaene";
 export const GESCHOSSE_LAYER_NAME = "ch.sbb.geschosse";
 export const INFRASTRUKTUR_LAYER_NAME = "ch.sbb.infrastruktur";
+export const PUE_REGIONEN_LAYER_NAME = "ch.sbb.pue_regionen";
 export const STS_OTHER_ROUTES_LAYER_NAME = "Other routes";
 export const STS_HIGHLIGHT_ROUTES_LAYER_NAME = "Highlight routes";
 
@@ -185,7 +186,7 @@ export const MapsGeneralFilterValues = Object.freeze({
   BORDER_MUNICIPALITY_GREEN: "border.municipality.green",
   BORDER_MUNICIPALITY_GREY: "border.municipality.grey",
   BORDER_NATIONAL: "border.national",
-  OPERATIONAL_REGIONS: "operational_regions",
+  PUE_REGIONEN: "punctuality_regions",
   STATION: "station",
   STATIONS: "stations",
   TRACK: "track",

@@ -244,6 +244,9 @@ class TrafimageMapboxLayer extends MaplibreLayer {
       signal: this.abortController.signal,
     })
       .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
         return response.json();
       })
       .then((data) => {
