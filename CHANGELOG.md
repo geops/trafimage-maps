@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.33.0](https://github.com/geops/trafimage-maps/compare/v1.32.13...v1.33.0) (2026-12-15)
+
+### Features
+
+- update lines for topic Zweitausbildung ([102c32e](https://github.com/geops/trafimage-maps/commit/102c32e26c62503fb3af2c90b0c38bea805fd3a3))
+
 ### [1.32.13](https://github.com/geops/trafimage-maps/compare/v1.32.12...v1.32.13) (2026-09-16)
 
 ### Bug Fixes
