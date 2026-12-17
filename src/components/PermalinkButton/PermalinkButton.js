@@ -1,9 +1,8 @@
 import React, { useRef, useCallback, useState } from "react";
-import { FaLink } from "react-icons/fa";
-import { MdClose } from "react-icons/md";
 import PropTypes from "prop-types";
 import { makeStyles } from "@mui/styles";
 import { Popover, IconButton, ToggleButton } from "@mui/material";
+import { CloseIcon, LinkIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 
 const useStyles = makeStyles(() => ({
@@ -57,7 +56,7 @@ function PermalinkButton({ buttonProps, children, popoverProps }) {
         onClick={handleClick}
         title={t("Permalink generieren")}
       >
-        <FaLink focusable={false} />
+        <LinkIcon focusable={false} />
       </ToggleButton>
       {!!anchorEl && (
         <Popover
@@ -74,7 +73,7 @@ function PermalinkButton({ buttonProps, children, popoverProps }) {
         >
           <div className={arrowClassName} />
           <IconButton className="wkp-close" onClick={handleClose}>
-            <MdClose focusable={false} />
+            <CloseIcon focusable={false} />
           </IconButton>
           <div className={classes.content}>
             {/* We use a function to be able to get the proper window.location value. */}

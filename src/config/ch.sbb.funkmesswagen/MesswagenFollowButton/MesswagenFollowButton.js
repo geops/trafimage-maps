@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import useTranslation from "../../../utils/useTranslation";
 import MapButton from "../../../components/MapButton";
-import { ReactComponent as Gps } from "../../../img/sbb/gps-medium.svg";
+import { GpsMediumIcon } from "../../../img/sbbIcons";
 import { setFollowing } from "../../../model/app/actions";
 
 function MesswagenFollowButton() {
@@ -29,7 +29,7 @@ function MesswagenFollowButton() {
       }}
       title={t("Position Funkmesswagen folgen")}
     >
-      <Gps
+      <GpsMediumIcon
         className={isFollowing ? "pulse" : null}
         style={
           isFollowing

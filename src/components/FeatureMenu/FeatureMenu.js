@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import PropTypes from "prop-types";
-import { FaInfo } from "react-icons/fa";
+import { InfoIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import FeatureInformation from "../FeatureInformation";
 import MenuItem from "../Menu/MenuItem";
@@ -63,7 +63,7 @@ function FeatureMenu({ property = "useMenu", menuItemProps }) {
     <MenuItem
       className="wkp-feature-menu"
       title={t("Detailinformationen")}
-      icon={<FaInfo />}
+      icon={<InfoIcon />}
       open
       collapsed={collapsed}
       onCollapseToggle={(c) => {

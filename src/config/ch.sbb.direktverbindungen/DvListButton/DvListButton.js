@@ -6,7 +6,7 @@ import useTranslation from "../../../utils/useTranslation";
 import MapButton from "../../../components/MapButton";
 import { setFeatureInfo } from "../../../model/app/actions";
 import { DV_KEY } from "../../../utils/constants";
-import { ReactComponent as List } from "../../../img/list-icon-sbb.svg";
+import { ListIcon } from "../../../img/sbbIcons";
 
 const getExtentFromFeatures = (features) => {
   let extent = createEmpty();
@@ -70,7 +70,7 @@ function DvListButton({ ...props }) {
       }}
       {...props}
     >
-      <List />
+      <ListIcon />
     </MapButton>
   );
 }

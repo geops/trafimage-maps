@@ -11,17 +11,14 @@
 
   .wkp-menu-item-header-icon {
     margin-right: 10px;
-    width: 15px;
-    height: 15px;
-  }
-
-  .wkp-menu-item-header-toggler {
-    width: 15px;
-    height: 15px;
   }
 
   .wkp-menu-item-header-icon,
   .wkp-menu-item-header-toggler {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+
     svg {
       width: 100%;
       height: 100%;

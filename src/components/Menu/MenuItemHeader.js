@@ -1,6 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { FaAngleDown, FaAngleUp } from "react-icons/fa";
+import { ChevronDownIcon, ChevronUpIcon } from "../../img/sbbIcons";
 import Button from "../Button";
 import "./MenuItemHeader.scss";
 
@@ -28,7 +28,7 @@ function MenuItemHeader({
       {icon && <div className="wkp-menu-item-header-icon">{icon}</div>}
       <div className="wkp-menu-item-header-title">{title}</div>
       <div className="wkp-menu-item-header-toggler">
-        {isOpen ? <FaAngleUp /> : <FaAngleDown />}
+        {isOpen ? <ChevronUpIcon /> : <ChevronDownIcon />}
       </div>
     </Button>
   );

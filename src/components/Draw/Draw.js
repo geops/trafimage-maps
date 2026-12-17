@@ -1,15 +1,13 @@
 import React, { useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { FaTrash, FaInfoCircle } from "react-icons/fa";
 import { Grid, Typography, IconButton } from "@mui/material";
 import { makeStyles } from "@mui/styles";
 import { useMatomo } from "@jonkoops/matomo-tracker-react";
+import { InfoIcon, PenAddIcon, TrashIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import { setDialogVisible } from "../../model/app/actions";
 import DrawButton from "../DrawButton";
 import { NAME } from "../DrawRemoveDialog";
-import DrawPermalinkButton from "../DrawPermalinkButton";
-import { ReactComponent as PencilAdd } from "../../img/pencil_add.svg";
 import { TRACK_NEW_DRAW_ACTION } from "../../utils/constants";
 import { trackEvent } from "../../utils/trackingUtils";
 
@@ -73,7 +71,7 @@ function Draw() {
               trackEvent(getTrackEventOptions(activeTopic, t));
             }}
           >
-            <PencilAdd focusable={false} />
+            <PenAddIcon focusable={false} />
           </DrawButton>
           <DrawButton
             disabled={!drawIds}
@@ -93,18 +91,12 @@ function Draw() {
             onClick={onRemoveClick}
             disabled={!drawIds}
           >
-            <FaTrash />
+            <TrashIcon />
           </IconButton>
-          <DrawPermalinkButton
-            buttonProps={{
-              title: t("Zeichnung teilen"),
-              disabled: !drawIds,
-            }}
-          />
         </Grid>
         <Grid item xs={12}>
           <Typography variant="subtitle1" className={classes.caption}>
-            <FaInfoCircle
+            <InfoIcon
               focusable={false}
               fontSize="small"
               className={classes.infoIcon}

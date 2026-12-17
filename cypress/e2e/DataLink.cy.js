@@ -33,7 +33,7 @@ describe("A link to data", { browser: "!firefox" }, () => {
       .click();
     cy.url().should(
       "equal",
-      "https://data.sbb.ch/explore/dataset/direktverbindungen/information/",
+      "https://data.sbb.ch/explore/assets/direktverbindungen/",
     );
   });
 
@@ -53,7 +53,7 @@ describe("A link to data", { browser: "!firefox" }, () => {
       .click();
     cy.url().should(
       "equal",
-      "https://data.sbb.ch/explore/dataset/haltestelle-karte-trafimage/information/",
+      "https://data.sbb.ch/explore/assets/haltestelle-karte-trafimage/",
     );
   });
 
@@ -72,9 +72,10 @@ describe("A link to data", { browser: "!firefox" }, () => {
         a.target = "_self";
       })
       .click();
+    // The statistics portal redirects to a localized URL (e.g. /de/verkehr).
     cy.url().should(
       "match",
-      /https:\/\/reporting\.sbb\.ch\/verkehr\?highlighted=row-243.*/,
+      /https:\/\/reporting\.sbb\.ch\/([a-z]{2}\/)?verkehr\?highlighted=row-243.*/,
     );
   });
 
@@ -94,7 +95,7 @@ describe("A link to data", { browser: "!firefox" }, () => {
       .click();
     cy.url().should(
       "equal",
-      "https://data.sbb.ch/explore/dataset/infrastrukturbetreiberinnen/information/",
+      "https://data.sbb.ch/explore/assets/infrastrukturbetreiberinnen/",
     );
   });
 });

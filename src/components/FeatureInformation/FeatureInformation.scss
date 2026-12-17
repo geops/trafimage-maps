@@ -15,6 +15,11 @@
       height: 100%;
       overflow: hidden;
     }
+
+    // The parent hides the overflow, so the focus outline must be inside.
+    .wkp-feature-information-title:focus {
+      outline-offset: -3px;
+    }
   }
 
   .wkp-feature-information-body {

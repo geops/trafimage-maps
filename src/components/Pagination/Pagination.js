@@ -1,8 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { IconButton } from "@mui/material";
-import EastOutlinedIcon from "@mui/icons-material/EastOutlined";
-import WestOutlinedIcon from "@mui/icons-material/WestOutlined";
+import { ArrowLeftIcon, ArrowRightIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 
 function CycleButton({ onClick, children, ...props }) {
@@ -67,7 +66,7 @@ function Pagination({ onNext, onPrevious, index, count }) {
             onClick={onPrevious}
             data-testid="pagination-previous-button"
           >
-            <WestOutlinedIcon sx={{ height: 16, width: 16 }} />
+            <ArrowLeftIcon sx={{ height: 16, width: 16 }} />
           </CycleButton>
         )}
       </CycleButtonWrapper>
@@ -75,7 +74,7 @@ function Pagination({ onNext, onPrevious, index, count }) {
       <CycleButtonWrapper>
         {index < count - 1 && (
           <CycleButton onClick={onNext} data-testid="pagination-next-button">
-            <EastOutlinedIcon sx={{ height: 16, width: 16 }} />
+            <ArrowRightIcon sx={{ height: 16, width: 16 }} />
           </CycleButton>
         )}
       </CycleButtonWrapper>

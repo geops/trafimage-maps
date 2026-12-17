@@ -41,7 +41,7 @@ describe("Share", () => {
     document.body.removeChild(mapElement);
   });
 
-  test("should match snapshot.", () => {
+  test("should show only the permalink, PNG export and mail in that order", () => {
     const { container } = render(
       <MatomoProvider value={{}}>
         <ThemeProvider theme={theme}>
@@ -51,8 +51,47 @@ describe("Share", () => {
         </ThemeProvider>
       </MatomoProvider>,
     );
-    expect(container.querySelectorAll("button").length).toBe(2);
-    expect(container.querySelectorAll("a").length).toBe(3);
+    expect(
+      Array.from(container.querySelectorAll("button, a"), (item) => item.title),
+    ).toEqual([
+      global.i18n.t("Permalink generieren"),
+      global.i18n.t("Karte als Bild speichern"),
+      global.i18n.t("Per Email versenden"),
+    ]);
+  });
+
+  test("shares the current drawing by email without its edit ID", () => {
+    const state = store.getState();
+    const drawStore = global.mockStore({
+      ...state,
+      app: {
+        ...state.app,
+        drawIds: { admin_id: "edit", file_id: "view" },
+      },
+    });
+    const mailBody = (link) => new URL(link.href).searchParams.get("body");
+
+    window.location.href = "https://wkp-dev.foo/?draw.id=edit&z=8";
+    try {
+      const { getByTestId } = render(
+        <MatomoProvider value={{ trackEvent: jest.fn() }}>
+          <ThemeProvider theme={theme}>
+            <Provider store={drawStore}>
+              <Share />
+            </Provider>
+          </ThemeProvider>
+        </MatomoProvider>,
+      );
+      const link = getByTestId("wkp-share-per-email-versenden");
+      expect(mailBody(link)).toBe("https://wkp-dev.foo/?draw.id=view&z=8");
+
+      window.location.href = "https://wkp-dev.foo/?draw.id=edit&z=9";
+      link.addEventListener("click", (event) => event.preventDefault());
+      fireEvent.click(link);
+      expect(mailBody(link)).toBe("https://wkp-dev.foo/?draw.id=view&z=9");
+    } finally {
+      delete window.location.href;
+    }
   });
 
   describe("should send track event on click", () => {
@@ -108,28 +147,6 @@ describe("Share", () => {
       });
       expect(window.digitalDataLayer[0].event.eventInfo.variant).toMatch(
         /PNG export/i,
-      );
-    });
-
-    test("on facebook button", () => {
-      fireEvent.click(container.querySelector(".ta-facebook-icon"));
-      expect(matomo.trackEvent).toBeCalledWith({
-        action: "clickShareFacebook",
-        category: "test",
-      });
-      expect(window.digitalDataLayer[0].event.eventInfo.variant).toMatch(
-        /Auf Facebook teilen/i,
-      );
-    });
-
-    test("on twitter button", () => {
-      fireEvent.click(container.querySelector(".ta-x-icon"));
-      expect(matomo.trackEvent).toBeCalledWith({
-        action: "clickShareTwitter",
-        category: "test",
-      });
-      expect(window.digitalDataLayer[0].event.eventInfo.variant).toMatch(
-        /Auf X teilen/i,
       );
     });
   });

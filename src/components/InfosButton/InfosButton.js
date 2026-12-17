@@ -1,8 +1,8 @@
 import React, { useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import PropTypes from "prop-types";
-import { FaInfoCircle } from "react-icons/fa";
 import { IconButton } from "@mui/material";
+import { InfoIcon } from "../../img/sbbIcons";
 import useTranslation from "../../utils/useTranslation";
 import { setSelectedForInfos } from "../../model/app/actions";
 import { trackEvent } from "../../utils/trackingUtils";
@@ -46,7 +46,7 @@ function InfosButton({ selectedInfo, className = "wkp-info-bt" }) {
       }}
       data-cy={`infos-button-${selectedInfo.key || selectedInfo.name}`}
     >
-      <FaInfoCircle focusable={false} />
+      <InfoIcon focusable={false} />
     </IconButton>
   );
 }

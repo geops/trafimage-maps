@@ -5,7 +5,7 @@ import { makeStyles } from "@mui/styles";
 import { unByKey } from "ol/Observable";
 import DragPan from "ol/interaction/DragPan";
 import useTranslation from "../../utils/useTranslation";
-import { ReactComponent as NoDragPanWarningIcon } from "../../img/sbb/two-finger-tap-large.svg";
+import { TwoFingerTapIcon } from "../../img/sbbIcons";
 
 const useStyles = makeStyles(() => ({
   "@keyframes show": {
@@ -40,10 +40,8 @@ const useStyles = makeStyles(() => ({
 
     "& svg": {
       width: "70%",
-
-      "& path": {
-        stroke: "#767676",
-      },
+      height: "70%",
+      color: "#767676",
     },
   },
   text: {
@@ -169,7 +167,7 @@ function NoDragPanWarning() {
       }}
     >
       <div className={classes.icon}>
-        <NoDragPanWarningIcon />
+        <TwoFingerTapIcon />
       </div>
       <Typography variant="h4" align="center" className={classes.text}>
         {t("Benutzen Sie 2 Finger um die Karte zu bedienen.")}

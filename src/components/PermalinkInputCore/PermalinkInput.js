@@ -1,7 +1,7 @@
 import React, { PureComponent } from "react";
 import PropTypes from "prop-types";
-import { MdContentCopy } from "react-icons/md";
 import { IconButton } from "@mui/material";
+import { CopyIcon } from "../../img/sbbIcons";
 
 const propTypes = {
   /**
@@ -52,7 +52,7 @@ const defaultProps = {
   classNameCopyBt: "tm-permalink-bt",
   titleCopyBt: "",
   titleInputField: "",
-  button: <MdContentCopy focusable={false} />,
+  button: <CopyIcon focusable={false} />,
   getShortenedUrl: (val) => {
     return Promise.resolve(val);
   },

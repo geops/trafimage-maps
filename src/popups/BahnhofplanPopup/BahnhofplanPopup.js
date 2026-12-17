@@ -1,7 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import Feature from "ol/Feature";
-import { FaRegFilePdf } from "react-icons/fa";
+import { PdfIcon } from "../../img/sbbIcons";
 import Link from "../../components/Link";
 import useTranslation from "../../utils/useTranslation";
 
@@ -36,7 +36,7 @@ function BahnhofplanPopup({ feature }) {
       <div>
         <a href={a4Url} rel="noopener noreferrer" target="_blank">
           {t("Format A4")}
-          <FaRegFilePdf />
+          <PdfIcon fontSize="small" />
         </a>
       </div>
     );
@@ -47,7 +47,7 @@ function BahnhofplanPopup({ feature }) {
       <div>
         <a href={posterUrl} rel="noopener noreferrer" target="_blank">
           {t("Plakat")}
-          <FaRegFilePdf />
+          <PdfIcon fontSize="small" />
         </a>
       </div>
     );
@@ -58,7 +58,7 @@ function BahnhofplanPopup({ feature }) {
       <div>
         <a href={shoppingUrl} rel="noopener noreferrer" target="_blank">
           {t("Shopping im Bahnhof")}
-          <FaRegFilePdf />
+          <PdfIcon fontSize="small" />
         </a>
       </div>
     );
